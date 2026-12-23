@@ -1,0 +1,79 @@
+[
+  {
+    "name": "buy data bundles, v1",
+    "message": "UA00000016 Confirmed. Ksh217.00 sent to SAFARICOM DATA BUNDLES for account SAFARICOM DATA BUNDLES on 11/1/26 at 8:21 PM. New M-PESA balance is Ksh6,210.45. Transaction cost, Ksh0.00.",
+    "now": "2026-01-11T17:21:23.219Z",
+    "result": "transaction",
+    "ability": "buy-data",
+    "recipe": "buy_data_v1",
+    "candidate": {
+      "sourceId": "UA00000016",
+      "occurredAt": "2026-01-11T20:21:00+03:00",
+      "type": "debit",
+      "amount": 21700,
+      "currency": "KES",
+      "payee": "Safaricom Data Bundles",
+      "note": "MPESA REF: UA00000016",
+      "fee": null,
+      "balanceAfter": 621045,
+      "account": "mpesa"
+    }
+  },
+  {
+    "name": "buy airtime for your own number, v1",
+    "message": "UJ00000017 confirmed.You bought Ksh50.00 of airtime on 15/10/26 at 7:38 PM.New M-PESA balance is Ksh8,125.89. Transaction cost, Ksh0.00. Amount you can transact within the day is 499,950.00. See all your balances now https://saf.cx/3wAmy",
+    "result": "transaction",
+    "ability": "buy-airtime",
+    "recipe": "buy_airtime_v1",
+    "candidate": {
+      "sourceId": "UJ00000017",
+      "occurredAt": "2026-10-15T19:38:00+03:00",
+      "type": "debit",
+      "amount": 5000,
+      "currency": "KES",
+      "payee": "Safaricom Airtime",
+      "note": "MPESA REF: UJ00000017",
+      "fee": null,
+      "balanceAfter": 812589,
+      "account": "mpesa"
+    }
+  },
+  {
+    "name": "buy airtime for another number, v1",
+    "message": "UJ00000018 confirmed.You bought Ksh50.00 of airtime for 254700000001 on 15/10/26 at 7:39 PM.New  balance is Ksh8,075.89. Transaction cost, Ksh0.00. Amount you can transact within the day is 499,900.00.You can now access M-PESA via *334#",
+    "result": "transaction",
+    "ability": "buy-airtime",
+    "recipe": "buy_airtime_v1",
+    "candidate": {
+      "sourceId": "UJ00000018",
+      "occurredAt": "2026-10-15T19:39:00+03:00",
+      "type": "debit",
+      "amount": 5000,
+      "currency": "KES",
+      "payee": "Safaricom Airtime",
+      "note": "MPESA REF: UJ00000018",
+      "fee": null,
+      "balanceAfter": 807589,
+      "account": "mpesa"
+    }
+  },
+  {
+    "name": "buy a data bundle through postpaid bundles, v2",
+    "message": "UJ00000019 Confirmed. Ksh20.00 sent to SAFARICOM POSTPAID BUNDLES for account Data Hourly Bundle on 15/10/26 at 3:32 PM. New M-PESA balance is Ksh475.00. Transaction cost, Ksh0.00.",
+    "result": "transaction",
+    "ability": "buy-data",
+    "recipe": "buy_data_v2",
+    "candidate": {
+      "sourceId": "UJ00000019",
+      "occurredAt": "2026-10-15T15:32:00+03:00",
+      "type": "debit",
+      "amount": 2000,
+      "currency": "KES",
+      "payee": "Safaricom Postpaid Bundles",
+      "note": "MPESA REF: UJ00000019",
+      "fee": null,
+      "balanceAfter": 47500,
+      "account": "mpesa"
+    }
+  }
+]

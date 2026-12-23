@@ -1,0 +1,25 @@
+recipe pay_with_card_v1
+  when contains "sent to M-PESA CARD for account"
+  capture code = code(length 10, caps, ascii)
+  expect "Confirmed"
+  capture amount = money(marks "Ksh")
+  expect "sent to M-PESA CARD for account"
+  capture merchant = text until /\bon \d{1,2}\/\d{1,2}\/\d{2}/
+  expect "on"
+  capture day = date
+  expect "at"
+  capture clock = time(12h)
+  expect "New M-PESA balance is"
+  capture balance = money(marks "Ksh")
+  expect "Transaction cost"
+  capture cost = money(marks "Ksh")
+  check words(merchant) 1..8
+  output
+    sourceId = code
+    type = "debit"
+    amount = amount
+    occurredAt = datetime(day, clock)
+    payee = merchant
+    note = "MPESA REF: " + code
+    fee = cost if cost > 0
+    balanceAfter = balance

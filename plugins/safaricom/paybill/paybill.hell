@@ -1,0 +1,59 @@
+recipe send_to_paybill_v1
+  when contains "sent to" and contains "for account" and not contains "New Pochi balance"
+  when not contains "sent to M-PESA CARD"
+  when not contains "sent to SAFARICOM DATA BUNDLES"
+  when not matches /sent to SAFARICOM POSTPAID BUNDLES for account [^.]*\bData\b/i
+  capture code = code(length 10, caps, ascii)
+  expect "Confirmed"
+  capture amount = money(marks "Ksh")
+  expect "sent to"
+  capture business = text until "for account"
+  expect "for account"
+  find /\bon (?=\d{1,2}\/\d{1,2}\/\d{2})/
+  capture day = date
+  expect "at"
+  capture clock = time(12h)
+  expect "New M-PESA balance is"
+  capture balance = money(marks "Ksh")
+  expect "Transaction cost"
+  capture cost = money(marks "Ksh")
+  check words(business) 1..8
+  output
+    sourceId = code
+    type = "debit"
+    amount = amount
+    occurredAt = datetime(day, clock)
+    payee = name(business)
+    note = "MPESA REF: " + code
+    fee = cost if cost > 0
+    balanceAfter = balance
+
+recipe send_from_pochi_to_paybill_v1
+  when contains "sent to" and contains "for account" and contains "New Pochi balance"
+  when not contains "sent to M-PESA CARD"
+  when not contains "sent to SAFARICOM DATA BUNDLES"
+  when not matches /sent to SAFARICOM POSTPAID BUNDLES for account [^.]*\bData\b/i
+  capture code = code(length 10, caps, ascii)
+  expect "Confirmed"
+  capture amount = money(marks "Ksh")
+  expect "sent to"
+  capture business = text until "for account"
+  expect "for account"
+  find /\bon (?=\d{1,2}\/\d{1,2}\/\d{2})/
+  capture day = date
+  expect "at"
+  capture clock = time(12h)
+  expect "New Pochi balance is"
+  capture balance = money(marks "Ksh")
+  expect "Transaction cost"
+  capture cost = money(marks "Ksh")
+  check words(business) 1..8
+  output
+    sourceId = code
+    type = "debit"
+    amount = amount
+    occurredAt = datetime(day, clock)
+    payee = name(business)
+    note = "MPESA REF: " + code
+    fee = cost if cost > 0
+    balanceAfter = balance

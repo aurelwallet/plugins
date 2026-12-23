@@ -1,0 +1,10 @@
+{
+  "singleQuote": false,
+  "trailingComma": "all",
+  "plugins": [
+    "@ianvs/prettier-plugin-sort-imports",
+    "./node_modules/@aurelwallet/helltext/prettier.mjs"
+  ],
+  "importOrder": ["<BUILTIN_MODULES>", "<THIRD_PARTY_MODULES>", "", "^[./]"],
+  "importOrderParserPlugins": ["typescript"]
+}

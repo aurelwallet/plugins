@@ -1,0 +1,3 @@
+minimumReleaseAgeExclude:
+  - "@aurelwallet/helltext@1.0.1"
+  - "@aurelwallet/plugin-kit@1.0.1"

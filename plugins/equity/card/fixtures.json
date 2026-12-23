@@ -1,0 +1,78 @@
+[
+  {
+    "name": "pay with the Equity card, in another currency, v1",
+    "message": "CONFIRMED. USD 104.40, Auth for card 4000..0000 at EXAMPLE CLOUD on 2026-11-01 13:46:26 Ref:600000000001.For any queries, contact 0763000000. #KulipaNiEquityCard",
+    "result": "transaction",
+    "ability": "pay-with-card",
+    "recipe": "pay_with_card_v1",
+    "candidate": {
+      "sourceId": "600000000001",
+      "occurredAt": "2026-11-01T13:46:26+03:00",
+      "type": "debit",
+      "amount": 10440,
+      "currency": "USD",
+      "payee": "EXAMPLE CLOUD",
+      "note": "EQUITY BANK REF: 600000000001",
+      "fee": null,
+      "balanceAfter": null,
+      "account": "equity"
+    }
+  },
+  {
+    "name": "pay with the Equity card, in KES, with a thousands space, v1",
+    "message": "CONFIRMED. KES 1 100.00, Auth for card 4000..0000 at Netflix.com on 2026-10-31 22:18:32 Ref:600000000002.For any queries, contact 0763000000. #KulipaNiEquityCard",
+    "result": "transaction",
+    "ability": "pay-with-card",
+    "recipe": "pay_with_card_v1",
+    "candidate": {
+      "sourceId": "600000000002",
+      "occurredAt": "2026-10-31T22:18:32+03:00",
+      "type": "debit",
+      "amount": 110000,
+      "currency": "KES",
+      "payee": "Netflix.com",
+      "note": "EQUITY BANK REF: 600000000002",
+      "fee": null,
+      "balanceAfter": null,
+      "account": "equity"
+    }
+  },
+  {
+    "name": "pay with the Equity card, a merchant of several words, v1",
+    "message": "CONFIRMED. KES 560.00, Auth for card 4000..0000 at Prime Video KE on 2026-10-29 21:28:07 Ref:600000000003.For any queries, contact 0763000000. #KulipaNiEquityCard",
+    "result": "transaction",
+    "ability": "pay-with-card",
+    "recipe": "pay_with_card_v1",
+    "candidate": {
+      "sourceId": "600000000003",
+      "occurredAt": "2026-10-29T21:28:07+03:00",
+      "type": "debit",
+      "amount": 56000,
+      "currency": "KES",
+      "payee": "Prime Video KE",
+      "note": "EQUITY BANK REF: 600000000003",
+      "fee": null,
+      "balanceAfter": null,
+      "account": "equity"
+    }
+  },
+  {
+    "name": "pay with the Equity card, a merchant ending in a full stop (dropped), in another currency, v1",
+    "message": "CONFIRMED. USD 20.00, Auth for card 4000..0000 at EXAMPLE INC. on 2026-10-26 15:45:58 Ref:600000000004.For any queries, contact 0763000000. #KulipaNiEquityCard",
+    "result": "transaction",
+    "ability": "pay-with-card",
+    "recipe": "pay_with_card_v1",
+    "candidate": {
+      "sourceId": "600000000004",
+      "occurredAt": "2026-10-26T15:45:58+03:00",
+      "type": "debit",
+      "amount": 2000,
+      "currency": "USD",
+      "payee": "EXAMPLE INC",
+      "note": "EQUITY BANK REF: 600000000004",
+      "fee": null,
+      "balanceAfter": null,
+      "account": "equity"
+    }
+  }
+]

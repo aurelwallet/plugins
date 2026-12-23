@@ -1,0 +1,137 @@
+[
+  {
+    "name": "a transfer to a Co-op account, the number hidden",
+    "message": "Dear Jane Doe, you have sent Ksh. 12000.0 to JOHN PAUL O'NEIL ROE 01100******001 \n on 12/04/2026 at 10:18:08. MPESA Ref. UL00000008. Pay bills on MCoopCash App or Dial *667#.",
+    "result": "transaction",
+    "ability": "pay-to-coop-account",
+    "recipe": "pay_to_coop_account_v1",
+    "candidate": {
+      "sourceId": null,
+      "occurredAt": "2026-12-04T10:18:08+03:00",
+      "type": "debit",
+      "amount": 1200000,
+      "currency": "KES",
+      "payee": "John Paul O'neil Roe",
+      "note": "To a Co-operative Bank account. MPESA REF: UL00000008",
+      "fee": null,
+      "balanceAfter": null,
+      "account": null
+    },
+    "stacksOn": {
+      "plugin": "safaricom",
+      "ability": "send-to-paybill",
+      "match": [
+        {
+          "field": "sourceId",
+          "op": "equals",
+          "value": "UL00000008"
+        },
+        {
+          "field": "amount",
+          "op": "equals",
+          "value": {
+            "amount": 1200000,
+            "currency": "KES"
+          }
+        },
+        {
+          "field": "payee",
+          "op": "contains",
+          "value": "Co-operative"
+        }
+      ]
+    }
+  },
+  {
+    "name": "a transfer to a Co-op account, the number hidden, with a number in the name",
+    "message": "Dear Jane Doe, you have sent Ksh. 12000.0 to JOHN 2ND ROE 01100******001 \n on 12/04/2026 at 10:18:08. MPESA Ref. UL00000008. Pay bills on MCoopCash App or Dial *667#.",
+    "result": "transaction",
+    "ability": "pay-to-coop-account",
+    "recipe": "pay_to_coop_account_v1",
+    "candidate": {
+      "sourceId": null,
+      "occurredAt": "2026-12-04T10:18:08+03:00",
+      "type": "debit",
+      "amount": 1200000,
+      "currency": "KES",
+      "payee": "John 2nd Roe",
+      "note": "To a Co-operative Bank account. MPESA REF: UL00000008",
+      "fee": null,
+      "balanceAfter": null,
+      "account": null
+    },
+    "stacksOn": {
+      "plugin": "safaricom",
+      "ability": "send-to-paybill",
+      "match": [
+        {
+          "field": "sourceId",
+          "op": "equals",
+          "value": "UL00000008"
+        },
+        {
+          "field": "amount",
+          "op": "equals",
+          "value": {
+            "amount": 1200000,
+            "currency": "KES"
+          }
+        },
+        {
+          "field": "payee",
+          "op": "contains",
+          "value": "Co-operative"
+        }
+      ]
+    }
+  },
+  {
+    "name": "the number hidden, with for in the name and footer",
+    "message": "Dear Jane Doe, you have sent Ksh. 500.0 to FORTUNE FOR ROE 01100******002 \n on 12/05/2026 at 09:00:00. MPESA Ref. UL00000009. Dial *667# for more.",
+    "result": "transaction",
+    "ability": "pay-to-coop-account",
+    "recipe": "pay_to_coop_account_v1",
+    "candidate": {
+      "sourceId": null,
+      "occurredAt": "2026-12-05T09:00:00+03:00",
+      "type": "debit",
+      "amount": 50000,
+      "currency": "KES",
+      "payee": "Fortune For Roe",
+      "note": "To a Co-operative Bank account. MPESA REF: UL00000009",
+      "fee": null,
+      "balanceAfter": null,
+      "account": null
+    },
+    "stacksOn": {
+      "plugin": "safaricom",
+      "ability": "send-to-paybill",
+      "match": [
+        {
+          "field": "sourceId",
+          "op": "equals",
+          "value": "UL00000009"
+        },
+        {
+          "field": "amount",
+          "op": "equals",
+          "value": {
+            "amount": 50000,
+            "currency": "KES"
+          }
+        },
+        {
+          "field": "payee",
+          "op": "contains",
+          "value": "Co-operative"
+        }
+      ]
+    }
+  },
+  {
+    "name": "a phone number is not a Co-op account",
+    "message": "Dear Jane Doe, you have sent Ksh. 70.0 to MARY ROE 0712345678 on 12/05/2026 at 09:00:00. MPESA Ref. UL00000010.",
+    "result": "unreadable",
+    "ability": "pay-via-mpesa-paybill"
+  }
+]

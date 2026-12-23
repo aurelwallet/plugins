@@ -1,0 +1,50 @@
+recipe receive_from_person_v1
+  when contains "You have received" and not contains "New Pochi balance" and not contains "from ZIIDI on"
+  capture code = code(length 10, caps, ascii)
+  expect "Confirmed"
+  expect "You have received"
+  capture amount = money(marks "Ksh")
+  expect "from"
+  capture person = text until phone(country "254" trunk "0")
+  expect phone(country "254" trunk "0")
+  expect "on"
+  capture day = date
+  expect "at"
+  capture clock = time(12h)
+  expect "New M-PESA balance is"
+  capture balance = money(marks "Ksh")
+  check words(person) 1..6
+  output
+    sourceId = code
+    type = "credit"
+    amount = amount
+    occurredAt = datetime(day, clock)
+    payee = name(person)
+    note = "MPESA REF: " + code
+    balanceAfter = balance
+
+recipe receive_to_pochi_v1
+  when contains "You have received" and contains "New Pochi balance"
+  capture code = code(length 10, caps, ascii)
+  expect "Confirmed"
+  expect "You have received"
+  capture amount = money(marks "Ksh")
+  expect "from"
+  capture person = text until phone(country "254" trunk "0") | /\bon \d{1,2}\/\d{1,2}\/\d{2}/
+  optional
+    skip phone(country "254" trunk "0")
+  expect "on"
+  capture day = date
+  expect "at"
+  capture clock = time(12h)
+  expect "New Pochi balance is"
+  capture balance = money(marks "Ksh")
+  check words(person) 1..6
+  output
+    sourceId = code
+    type = "credit"
+    amount = amount
+    occurredAt = datetime(day, clock)
+    payee = name(person)
+    note = "MPESA REF: " + code
+    balanceAfter = balance

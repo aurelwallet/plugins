@@ -1,0 +1,6 @@
+language 2
+
+defaults
+  currency "KES"
+  timezone "+03:00"
+  dates day-first

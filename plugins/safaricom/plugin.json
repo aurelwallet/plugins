@@ -1,0 +1,287 @@
+{
+  "id": "safaricom",
+  "version": "1.2.3",
+  "minAppVersion": "1.8.0",
+  "name": "Safaricom",
+  "description": "Finds the Safaricom transactions in your messages, so you don't have to type them in.",
+  "color": "#22c55e",
+  "capabilities": ["sms", "notifications"],
+  "sources": [
+    {
+      "kind": "name",
+      "value": "MPESA"
+    }
+  ],
+  "currency": "KES",
+  "abilities": [
+    {
+      "id": "send-to-person",
+      "name": "Money sent to a person",
+      "label": "SENT TO MPESA",
+      "account": "mpesa",
+      "fee": {
+        "payee": "Safaricom"
+      },
+      "paymentType": "mobile_money"
+    },
+    {
+      "id": "receive-from-person",
+      "name": "Money received from a person",
+      "label": "RECEIVED FROM MPESA",
+      "account": "mpesa",
+      "fee": {
+        "payee": "Safaricom"
+      },
+      "paymentType": "mobile_money"
+    },
+    {
+      "id": "send-to-pochi",
+      "name": "Money sent to a Pochi la Biashara",
+      "label": "SENT TO POCHI",
+      "account": "mpesa",
+      "fee": {
+        "payee": "Safaricom"
+      },
+      "paymentType": "mobile_money"
+    },
+    {
+      "id": "receive-to-pochi",
+      "name": "Money received to your Pochi la Biashara",
+      "label": "RECEIVED TO POCHI",
+      "account": "pochi",
+      "fee": {
+        "payee": "Safaricom"
+      },
+      "paymentType": "mobile_money"
+    },
+    {
+      "id": "send-from-pochi-to-person",
+      "name": "Money sent from your Pochi la Biashara to a person",
+      "label": "POCHI TO MPESA",
+      "account": "pochi",
+      "fee": {
+        "payee": "Safaricom"
+      },
+      "paymentType": "mobile_money"
+    },
+    {
+      "id": "send-from-pochi-to-pochi",
+      "name": "Money sent from your Pochi la Biashara to a Pochi",
+      "label": "POCHI TO POCHI",
+      "account": "pochi",
+      "fee": {
+        "payee": "Safaricom"
+      },
+      "paymentType": "mobile_money"
+    },
+    {
+      "id": "withdraw-from-agent",
+      "name": "Cash withdrawn at an agent",
+      "label": "WITHDRAWN AT AGENT",
+      "account": "mpesa",
+      "transfer": {
+        "from": "mpesa",
+        "to": "cash"
+      },
+      "fee": {
+        "payee": "Safaricom"
+      },
+      "paymentType": "mobile_money"
+    },
+    {
+      "id": "deposit-at-agent",
+      "name": "Cash deposited at an agent",
+      "label": "DEPOSITED AT AGENT",
+      "account": "mpesa",
+      "transfer": {
+        "from": "cash",
+        "to": "mpesa"
+      },
+      "paymentType": "mobile_money"
+    },
+    {
+      "id": "send-to-till",
+      "name": "Money paid to a till (Buy Goods)",
+      "label": "SENT TO TILL",
+      "account": "mpesa",
+      "fee": {
+        "payee": "Safaricom"
+      },
+      "paymentType": "mobile_money"
+    },
+    {
+      "id": "send-to-paybill",
+      "name": "Money paid to a Paybill",
+      "label": "SENT TO PAYBILL",
+      "account": "mpesa",
+      "fee": {
+        "payee": "Safaricom"
+      },
+      "paymentType": "mobile_money"
+    },
+    {
+      "id": "send-from-pochi-to-till",
+      "name": "Money paid to a till from your Pochi la Biashara",
+      "label": "POCHI TO TILL",
+      "account": "pochi",
+      "fee": {
+        "payee": "Safaricom"
+      },
+      "paymentType": "mobile_money"
+    },
+    {
+      "id": "send-from-pochi-to-paybill",
+      "name": "Money paid to a Paybill from your Pochi la Biashara",
+      "label": "POCHI TO PAYBILL",
+      "account": "pochi",
+      "fee": {
+        "payee": "Safaricom"
+      },
+      "paymentType": "mobile_money"
+    },
+    {
+      "id": "pay-with-card",
+      "name": "Money paid with the M-PESA GlobalPay card",
+      "label": "PAID BY CARD",
+      "account": "mpesa",
+      "fee": {
+        "payee": "Safaricom"
+      },
+      "paymentType": "debit_card"
+    },
+    {
+      "id": "buy-airtime",
+      "name": "Airtime bought",
+      "label": "AIRTIME",
+      "account": "mpesa",
+      "fee": {
+        "payee": "Safaricom"
+      },
+      "paymentType": "mobile_money"
+    },
+    {
+      "id": "buy-data",
+      "name": "Data bundles bought",
+      "label": "DATA BUNDLES",
+      "account": "mpesa",
+      "fee": {
+        "payee": "Safaricom"
+      },
+      "paymentType": "mobile_money"
+    },
+    {
+      "id": "send-to-mshwari",
+      "name": "Money moved to M-Shwari",
+      "label": "SENT TO M-SHWARI",
+      "account": "mpesa",
+      "transfer": {
+        "from": "mpesa",
+        "to": "mshwari"
+      },
+      "fee": {
+        "payee": "Safaricom"
+      },
+      "paymentType": "mobile_money"
+    },
+    {
+      "id": "receive-from-mshwari",
+      "name": "Money moved from M-Shwari",
+      "label": "FROM M-SHWARI",
+      "account": "mpesa",
+      "transfer": {
+        "from": "mshwari",
+        "to": "mpesa"
+      },
+      "fee": {
+        "payee": "Safaricom"
+      },
+      "paymentType": "mobile_money"
+    },
+    {
+      "id": "send-to-ziidi",
+      "name": "Money moved to Ziidi",
+      "label": "SENT TO ZIIDI",
+      "account": "mpesa",
+      "transfer": {
+        "from": "mpesa",
+        "to": "ziidi"
+      },
+      "fee": {
+        "payee": "Safaricom"
+      },
+      "paymentType": "mobile_money"
+    },
+    {
+      "id": "receive-from-ziidi",
+      "name": "Money moved from Ziidi",
+      "label": "FROM ZIIDI",
+      "account": "mpesa",
+      "transfer": {
+        "from": "ziidi",
+        "to": "mpesa"
+      },
+      "paymentType": "mobile_money"
+    },
+    {
+      "id": "receive-from-equity",
+      "name": "Money received from Equity Bank",
+      "label": "RECEIVED FROM EQUITY",
+      "account": "mpesa",
+      "paymentType": "mobile_money"
+    },
+    {
+      "id": "fuliza-fee",
+      "name": "Fuliza access fee",
+      "label": "TRANSACTION COST",
+      "account": "mpesa",
+      "fee": {
+        "payee": "Safaricom"
+      },
+      "paymentType": "mobile_money",
+      "extraFee": true,
+      "hidden": true
+    }
+  ],
+  "supports": [
+    "Money sent from and received in your M-Pesa account",
+    "Money sent to and received in your Pochi la Biashara",
+    "Money sent and paid from your Pochi la Biashara",
+    "Buy Goods (till) and Paybill payments",
+    "Payments with the M-PESA GlobalPay card",
+    "Airtime and data bundle purchases",
+    "Cash withdrawn and deposited at agents",
+    "Money moved to and from M-Shwari and Ziidi",
+    "Transaction costs and Fuliza fees"
+  ],
+  "accounts": [
+    {
+      "id": "mpesa",
+      "name": "M-Pesa",
+      "type": "mobile_money"
+    },
+    {
+      "id": "pochi",
+      "name": "Pochi la Biashara",
+      "type": "mobile_money"
+    },
+    {
+      "id": "cash",
+      "name": "Cash",
+      "type": "cash",
+      "hint": "Leave it out if you don't track cash: withdrawals then count as spending, and deposits as income."
+    },
+    {
+      "id": "mshwari",
+      "name": "M-Shwari",
+      "type": "savings",
+      "hint": "Leave it out if you don't track M-Shwari: money moved to it then counts as spending, and money moved back as income."
+    },
+    {
+      "id": "ziidi",
+      "name": "Ziidi",
+      "type": "investment",
+      "hint": "Leave it out if you don't track Ziidi: money moved to it then counts as spending, and money moved back as income."
+    }
+  ],
+  "releaseNotes": ["Ready for Aurel 1.8."]
+}

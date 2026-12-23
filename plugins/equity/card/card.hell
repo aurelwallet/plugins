@@ -1,0 +1,21 @@
+recipe pay_with_card_v1
+  when contains "Auth for card" and contains "CONFIRMED"
+  expect "CONFIRMED."
+  capture amount = money(mark required, format "1 234.56")
+  expect "Auth for card"
+  skip word
+  expect "at"
+  capture merchant = text until /\bon \d{4}-\d{2}-\d{2}/
+  expect "on"
+  capture day = date
+  capture clock = time(24h)
+  expect "Ref:"
+  capture ref = /(\d+)/
+  check words(merchant) 1..8
+  output
+    sourceId = ref
+    type = "debit"
+    amount = amount
+    occurredAt = datetime(day, clock)
+    payee = merchant
+    note = "EQUITY BANK REF: " + ref

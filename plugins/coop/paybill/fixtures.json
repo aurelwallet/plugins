@@ -1,0 +1,88 @@
+[
+  {
+    "name": "a payment to a Co-op customer, a business",
+    "message": "Dear Jane Doe, you have sent Ksh. 1260.0 to LAKESIDE T/A LAKESIDE STORES LTD for 1000001 on 11/19/2026 at 17:28:54. MPESA Ref. UK00000006.",
+    "result": "transaction",
+    "ability": "pay-via-mpesa-paybill",
+    "recipe": "pay_via_mpesa_paybill_v1",
+    "candidate": {
+      "sourceId": null,
+      "occurredAt": "2026-11-19T17:28:54+03:00",
+      "type": "debit",
+      "amount": 126000,
+      "currency": "KES",
+      "payee": "Lakeside T/a Lakeside Stores Ltd",
+      "note": "Via Co-operative Bank Paybill. MPESA REF: UK00000006",
+      "fee": null,
+      "balanceAfter": null,
+      "account": null
+    },
+    "stacksOn": {
+      "plugin": "safaricom",
+      "ability": "send-to-paybill",
+      "match": [
+        {
+          "field": "sourceId",
+          "op": "equals",
+          "value": "UK00000006"
+        },
+        {
+          "field": "amount",
+          "op": "equals",
+          "value": {
+            "amount": 126000,
+            "currency": "KES"
+          }
+        },
+        {
+          "field": "payee",
+          "op": "contains",
+          "value": "Co-operative"
+        }
+      ]
+    }
+  },
+  {
+    "name": "a payment to a Co-op customer, a person",
+    "message": "Dear Jane Doe, you have sent Ksh. 70.0 to MARY ROE for 1000002 on 11/19/2026 at 08:43:50. MPESA Ref. UK00000007.",
+    "result": "transaction",
+    "ability": "pay-via-mpesa-paybill",
+    "recipe": "pay_via_mpesa_paybill_v1",
+    "candidate": {
+      "sourceId": null,
+      "occurredAt": "2026-11-19T08:43:50+03:00",
+      "type": "debit",
+      "amount": 7000,
+      "currency": "KES",
+      "payee": "Mary Roe",
+      "note": "Via Co-operative Bank Paybill. MPESA REF: UK00000007",
+      "fee": null,
+      "balanceAfter": null,
+      "account": null
+    },
+    "stacksOn": {
+      "plugin": "safaricom",
+      "ability": "send-to-paybill",
+      "match": [
+        {
+          "field": "sourceId",
+          "op": "equals",
+          "value": "UK00000007"
+        },
+        {
+          "field": "amount",
+          "op": "equals",
+          "value": {
+            "amount": 7000,
+            "currency": "KES"
+          }
+        },
+        {
+          "field": "payee",
+          "op": "contains",
+          "value": "Co-operative"
+        }
+      ]
+    }
+  }
+]

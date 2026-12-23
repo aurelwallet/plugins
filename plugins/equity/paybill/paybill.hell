@@ -1,0 +1,23 @@
+recipe pay_via_mpesa_paybill_v1
+  when contains "Payment of" and contains "Till No" and contains "has been received"
+  find "Payment of"
+  skip /KES\./
+  capture amount = money(mark none)
+  expect "to"
+  capture shop = text until "Till No"
+  find "Ref"
+  capture ref = code(length 10, caps, ascii)
+  expect "on"
+  capture day = date
+  expect "at"
+  capture clock = time(24h)
+  output
+    type = "debit"
+    amount = amount
+    occurredAt = datetime(day, clock)
+    payee = name(shop)
+    note = "Via Equity Bank Paybill. MPESA REF: " + ref
+  stacks on safaricom send-to-paybill
+    base.sourceId = ref
+    base.amount = amount
+    base.payee contains "Equity"

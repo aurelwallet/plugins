@@ -1,0 +1,24 @@
+recipe pay_via_mpesa_paybill_v1
+  when contains "you have sent" and contains "MPESA Ref"
+  find "you have sent"
+  capture amount = money(marks "Ksh")
+  expect "to"
+  capture business = text until "for"
+  expect "for"
+  skip word
+  expect "on"
+  capture day = date(order month-first)
+  expect "at"
+  capture clock = time(24h)
+  find "MPESA Ref"
+  capture ref = code(length 10, caps, ascii)
+  output
+    type = "debit"
+    amount = amount
+    occurredAt = datetime(day, clock)
+    payee = name(business)
+    note = "Via Co-operative Bank Paybill. MPESA REF: " + ref
+  stacks on safaricom send-to-paybill
+    base.sourceId = ref
+    base.amount = amount
+    base.payee contains "Co-operative"

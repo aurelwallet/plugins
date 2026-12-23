@@ -1,0 +1,40 @@
+[
+  {
+    "name": "pay with the M-PESA GlobalPay card, v1",
+    "message": "UJ00000025 Confirmed. Ksh67.18 sent to M-PESA CARD for account EXAMPLE.COM/US +14155550100 US on 13/10/26 at 2:29 AM New M-PESA balance is Ksh587.60. Transaction cost, Ksh0.00.Amount you can transact within the day is 499,932.82. See all your balances now https://saf.cx/kWQpy",
+    "result": "transaction",
+    "ability": "pay-with-card",
+    "recipe": "pay_with_card_v1",
+    "candidate": {
+      "sourceId": "UJ00000025",
+      "occurredAt": "2026-10-13T02:29:00+03:00",
+      "type": "debit",
+      "amount": 6718,
+      "currency": "KES",
+      "payee": "EXAMPLE.COM/US +14155550100 US",
+      "note": "MPESA REF: UJ00000025",
+      "fee": null,
+      "balanceAfter": 58760,
+      "account": "mpesa"
+    }
+  },
+  {
+    "name": "pay with the M-PESA GlobalPay card, a merchant with a reference and a city, v1",
+    "message": "UJ00000026 Confirmed. Ksh216.32 sent to M-PESA CARD for account Spotify P12AB34CD5 Stockholm SE on 14/10/26 at 7:22 PM New M-PESA balance is Ksh734.04. Transaction cost, Ksh0.00.Amount you can transact within the day is 499,583.68. See all your balances now https://saf.cx/kWQpy",
+    "result": "transaction",
+    "ability": "pay-with-card",
+    "recipe": "pay_with_card_v1",
+    "candidate": {
+      "sourceId": "UJ00000026",
+      "occurredAt": "2026-10-14T19:22:00+03:00",
+      "type": "debit",
+      "amount": 21632,
+      "currency": "KES",
+      "payee": "Spotify P12AB34CD5 Stockholm SE",
+      "note": "MPESA REF: UJ00000026",
+      "fee": null,
+      "balanceAfter": 73404,
+      "account": "mpesa"
+    }
+  }
+]

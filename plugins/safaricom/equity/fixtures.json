@@ -1,0 +1,21 @@
+[
+  {
+    "name": "receive money from Equity Bank, v1",
+    "message": "UJ00000020 Confirmed.You have received Ksh20,000.00 from Equity Bulk Account 300600 on 5/10/26 at 8:40 AM New M-PESA balance is Ksh20,371.10.  See all your balances now https://saf.cx/kWQpy.",
+    "result": "transaction",
+    "ability": "receive-from-equity",
+    "recipe": "receive_from_equity_v1",
+    "candidate": {
+      "sourceId": "UJ00000020",
+      "occurredAt": "2026-10-05T08:40:00+03:00",
+      "type": "credit",
+      "amount": 2000000,
+      "currency": "KES",
+      "payee": "Equity Bank",
+      "note": "MPESA REF: UJ00000020",
+      "fee": null,
+      "balanceAfter": 2037110,
+      "account": "mpesa"
+    }
+  }
+]

@@ -1,0 +1,18 @@
+recipe fuliza_fee_v1
+  when contains "Fuliza M-PESA amount is" and contains "Access Fee charged"
+  capture code = code(length 10, caps, ascii)
+  expect "Confirmed"
+  expect "Fuliza M-PESA amount is"
+  skip money(marks "Ksh")
+  expect "Access Fee charged"
+  capture fee = money(marks "Ksh")
+  expect "Total Fuliza M-PESA outstanding amount is"
+  capture owed = money(marks "Ksh")
+  output
+    sourceId = code
+    type = "debit"
+    amount = fee
+    occurredAt = received()
+    payee = "Safaricom"
+    note = "MPESA REF: " + code
+    balanceAfter = -owed

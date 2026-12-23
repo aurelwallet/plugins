@@ -1,0 +1,46 @@
+recipe send_to_ziidi_v1
+  when contains "sent to ZIIDI on"
+  capture code = code(length 10, caps, ascii)
+  expect "Confirmed"
+  capture amount = money(marks "Ksh")
+  expect "sent to ZIIDI"
+  expect "on"
+  capture day = date
+  expect "at"
+  capture clock = time(12h)
+  expect "New M-PESA balance is"
+  capture balance = money(marks "Ksh")
+  find "Transaction cost"
+  capture cost = money(marks "Ksh")
+  output
+    sourceId = code
+    type = "debit"
+    amount = amount
+    occurredAt = datetime(day, clock)
+    payee = "Ziidi"
+    note = "MPESA REF: " + code
+    fee = cost if cost > 0
+    balanceAfter = balance
+
+recipe receive_from_ziidi_v1
+  when contains "You have received" and contains "from ZIIDI on"
+  capture code = code(length 10, caps, ascii)
+  expect "Confirmed"
+  expect "You have received"
+  capture amount = money(marks "Ksh")
+  expect "from ZIIDI"
+  expect "on"
+  capture day = date
+  optional
+    expect "at"
+  capture clock = time(12h)
+  expect "New M-PESA balance is"
+  capture balance = money(marks "Ksh")
+  output
+    sourceId = code
+    type = "credit"
+    amount = amount
+    occurredAt = datetime(day, clock)
+    payee = "Ziidi"
+    note = "MPESA REF: " + code
+    balanceAfter = balance

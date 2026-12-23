@@ -1,0 +1,45 @@
+recipe pay_via_mpesa_paybill_v1
+  when contains "sent to KCB account" and contains "has been received" and contains "M-PESA Ref"
+  capture amount = money(marks "Ksh")
+  expect "sent to KCB account"
+  capture person = text until /\d{4,} has been received\b/
+  skip word
+  expect "has been received on"
+  capture day = date
+  expect "at"
+  capture clock = time(12h)
+  expect "M-PESA Ref"
+  capture ref = code(length 10, caps, ascii)
+  output
+    type = "debit"
+    amount = amount
+    occurredAt = datetime(day, clock)
+    payee = name(person)
+    note = "Via KCB Paybill. MPESA REF: " + ref
+  stacks on safaricom send-to-paybill
+    base.sourceId = ref
+    base.amount = amount
+    base.payee contains "KCB"
+
+recipe pay_via_mpesa_paybill_v2
+  when starts with "Confirmed Ksh" and contains "received in A/C" and contains "M-PESA Ref"
+  expect "Confirmed"
+  capture amount = money(marks "Ksh")
+  expect "received in A/C"
+  capture person = text until /\d{4,} on\b/
+  skip word
+  expect "on"
+  capture day = date
+  capture clock = time(12h)
+  expect "M-PESA Ref"
+  capture ref = code(length 10, caps, ascii)
+  output
+    type = "debit"
+    amount = amount
+    occurredAt = datetime(day, clock)
+    payee = name(person)
+    note = "Via KCB Paybill. MPESA REF: " + ref
+  stacks on safaricom send-to-paybill
+    base.sourceId = ref
+    base.amount = amount
+    base.payee contains "KCB"

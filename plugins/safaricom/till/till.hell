@@ -1,0 +1,51 @@
+recipe send_to_till_v1
+  when contains "paid to" and not contains "New Pochi balance"
+  capture code = code(length 10, caps, ascii)
+  expect "Confirmed"
+  capture amount = money(marks "Ksh")
+  expect "paid to"
+  capture shop = text until /\bon \d{1,2}\/\d{1,2}\/\d{2}/
+  expect "on"
+  capture day = date
+  expect "at"
+  capture clock = time(12h)
+  expect "New M-PESA balance is"
+  capture balance = money(marks "Ksh")
+  expect "Transaction cost"
+  capture cost = money(marks "Ksh")
+  check words(shop) 1..8
+  output
+    sourceId = code
+    type = "debit"
+    amount = amount
+    occurredAt = datetime(day, clock)
+    payee = name(shop)
+    note = "MPESA REF: " + code
+    fee = cost if cost > 0
+    balanceAfter = balance
+
+recipe send_from_pochi_to_till_v1
+  when contains "paid to" and contains "New Pochi balance"
+  capture code = code(length 10, caps, ascii)
+  expect "Confirmed"
+  capture amount = money(marks "Ksh")
+  expect "paid to"
+  capture shop = text until /\bon \d{1,2}\/\d{1,2}\/\d{2}/
+  expect "on"
+  capture day = date
+  expect "at"
+  capture clock = time(12h)
+  expect "New Pochi balance is"
+  capture balance = money(marks "Ksh")
+  expect "Transaction cost"
+  capture cost = money(marks "Ksh")
+  check words(shop) 1..8
+  output
+    sourceId = code
+    type = "debit"
+    amount = amount
+    occurredAt = datetime(day, clock)
+    payee = name(shop)
+    note = "MPESA REF: " + code
+    fee = cost if cost > 0
+    balanceAfter = balance

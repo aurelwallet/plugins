@@ -1,0 +1,23 @@
+recipe receive_from_equity_v1
+  when contains "You have received" and contains "from Equity Bulk Account"
+  capture code = code(length 10, caps, ascii)
+  expect "Confirmed"
+  expect "You have received"
+  capture amount = money(marks "Ksh")
+  expect "from Equity Bulk Account"
+  optional
+    skip /\d+/
+  expect "on"
+  capture day = date
+  expect "at"
+  capture clock = time(12h)
+  expect "New M-PESA balance is"
+  capture balance = money(marks "Ksh")
+  output
+    sourceId = code
+    type = "credit"
+    amount = amount
+    occurredAt = datetime(day, clock)
+    payee = "Equity Bank"
+    note = "MPESA REF: " + code
+    balanceAfter = balance

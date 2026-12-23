@@ -1,0 +1,78 @@
+[
+  {
+    "name": "send money to a till, v1",
+    "message": "UJ00000035 Confirmed. Ksh600.00 paid to DAVID ROE SMITH. on 3/10/26 at 5:59 PM.New M-PESA balance is Ksh1,044.10. Transaction cost, Ksh0.00. Amount you can transact within the day is 495,945.00. See all your balances now https://saf.cx/kWQpy",
+    "result": "transaction",
+    "ability": "send-to-till",
+    "recipe": "send_to_till_v1",
+    "candidate": {
+      "sourceId": "UJ00000035",
+      "occurredAt": "2026-10-03T17:59:00+03:00",
+      "type": "debit",
+      "amount": 60000,
+      "currency": "KES",
+      "payee": "David Roe Smith",
+      "note": "MPESA REF: UJ00000035",
+      "fee": null,
+      "balanceAfter": 104410,
+      "account": "mpesa"
+    }
+  },
+  {
+    "name": "send money to a till from a till, v1",
+    "message": "UJ00000036 Confirmed. Ksh332.00 paid to Example Supermarket. on 11/10/26 at 7:49 PM.New M-PESA balance is Ksh300.28. Transaction cost, Ksh0.00. Amount you can transact within the day is 499,668.00. See all your balances now https://saf.cx/kWQpy",
+    "result": "transaction",
+    "ability": "send-to-till",
+    "recipe": "send_to_till_v1",
+    "candidate": {
+      "sourceId": "UJ00000036",
+      "occurredAt": "2026-10-11T19:49:00+03:00",
+      "type": "debit",
+      "amount": 33200,
+      "currency": "KES",
+      "payee": "Example Supermarket",
+      "note": "MPESA REF: UJ00000036",
+      "fee": null,
+      "balanceAfter": 30028,
+      "account": "mpesa"
+    }
+  },
+  {
+    "name": "send money to a till, v1, a name with the word on",
+    "message": "UJ00000035 Confirmed. Ksh600.00 paid to SHOP ON WHEELS. on 3/10/26 at 5:59 PM.New M-PESA balance is Ksh1,044.10. Transaction cost, Ksh0.00. Amount you can transact within the day is 495,945.00. See all your balances now https://saf.cx/kWQpy",
+    "result": "transaction",
+    "ability": "send-to-till",
+    "recipe": "send_to_till_v1",
+    "candidate": {
+      "sourceId": "UJ00000035",
+      "occurredAt": "2026-10-03T17:59:00+03:00",
+      "type": "debit",
+      "amount": 60000,
+      "currency": "KES",
+      "payee": "Shop On Wheels",
+      "note": "MPESA REF: UJ00000035",
+      "fee": null,
+      "balanceAfter": 104410,
+      "account": "mpesa"
+    }
+  },
+  {
+    "name": "pay a till from your pochi, v1",
+    "message": "UK00000037 Confirmed. Ksh40.00 paid to EXAMPLE TRADERS  KAA 000A. on 20/11/26 at 8:02 PM.. New Pochi balance is Ksh331.00. Transaction cost, Ksh0.00. Amount you can transact within the day is 495,269.00.",
+    "result": "transaction",
+    "ability": "send-from-pochi-to-till",
+    "recipe": "send_from_pochi_to_till_v1",
+    "candidate": {
+      "sourceId": "UK00000037",
+      "occurredAt": "2026-11-20T20:02:00+03:00",
+      "type": "debit",
+      "amount": 4000,
+      "currency": "KES",
+      "payee": "Example Traders Kaa 000a",
+      "note": "MPESA REF: UK00000037",
+      "fee": null,
+      "balanceAfter": 33100,
+      "account": "pochi"
+    }
+  }
+]

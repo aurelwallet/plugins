@@ -1,0 +1,41 @@
+{
+  "id": "equity",
+  "version": "1.1.2",
+  "minAppVersion": "1.8.0",
+  "name": "Equity Bank",
+  "description": "Finds the Equity Bank transactions in your messages, so you don't have to type them in.",
+  "color": "#ef4444",
+  "capabilities": ["sms", "notifications"],
+  "sources": [
+    {
+      "kind": "name",
+      "value": "Equity Bank"
+    }
+  ],
+  "abilities": [
+    {
+      "id": "pay-with-card",
+      "name": "Money paid with your Equity card",
+      "label": "PAID BY CARD",
+      "account": "equity",
+      "paymentType": "debit_card"
+    },
+    {
+      "id": "pay-via-mpesa-paybill",
+      "name": "M-PESA Paybill payments to Equity Bank customers",
+      "label": "VIA EQUITY PAYBILL"
+    }
+  ],
+  "supports": [
+    "Payments with your Equity card, in any currency",
+    "Who you paid, for M-PESA payments through Equity Bank's Paybill"
+  ],
+  "accounts": [
+    {
+      "id": "equity",
+      "name": "Equity Bank",
+      "type": "bank"
+    }
+  ],
+  "releaseNotes": ["Ready for Aurel 1.8."]
+}

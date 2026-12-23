@@ -1,0 +1,22 @@
+recipe pay_via_mpesa_paybill_v1
+  when contains "paid to" and contains "(Acc" and contains "Ref"
+  capture amount = money
+  expect "paid to"
+  capture business = text until /,|\(/
+  find /\(Acc \d+\)/
+  expect "on"
+  capture day = date
+  expect "at"
+  capture clock = time(12h)
+  expect "Ref"
+  capture ref = code(length 10, caps, ascii)
+  output
+    type = "debit"
+    amount = amount
+    occurredAt = datetime(day, clock)
+    payee = name(business)
+    note = "Via I&M Bank Paybill. MPESA REF: " + ref
+  stacks on safaricom send-to-paybill
+    base.sourceId = ref
+    base.amount = amount
+    base.payee contains "IM BANK"

@@ -1,0 +1,53 @@
+recipe withdraw_from_agent_v1
+  when matches /withdraw ?ksh/i and contains "New M-PESA balance"
+  capture code = code(length 10, caps, ascii)
+  expect "Confirmed"
+  expect "on"
+  capture day = date
+  expect "at"
+  capture at = /(\d{1,2}:\d{2} ?[AP]M)/i
+  let clock = asTime(at, "12h")
+  skip /withdraw/i
+  capture amount = money(marks "Ksh")
+  expect "from"
+  optional
+    skip /\d+ ?- ?/
+  capture agent = text until "New M-PESA balance is"
+  expect "New M-PESA balance is"
+  capture balance = money(marks "Ksh")
+  expect "Transaction cost"
+  capture cost = money(marks "Ksh")
+  check words(agent) 1..12
+  output
+    sourceId = code
+    type = "debit"
+    amount = amount
+    occurredAt = datetime(day, clock)
+    payee = name(agent)
+    note = "MPESA REF: " + code
+    fee = cost if cost > 0
+    balanceAfter = balance
+
+recipe deposit_at_agent_v1
+  when contains "Give" and contains "cash to"
+  capture code = code(length 10, caps, ascii)
+  expect "Confirmed"
+  expect "on"
+  capture day = date
+  expect "at"
+  capture clock = time(12h)
+  expect "Give"
+  capture amount = money(marks "Ksh")
+  expect "cash to"
+  capture agent = text until "New M-PESA balance is"
+  expect "New M-PESA balance is"
+  capture balance = money(marks "Ksh")
+  check words(agent) 1..12
+  output
+    sourceId = code
+    type = "credit"
+    amount = amount
+    occurredAt = datetime(day, clock)
+    payee = name(agent)
+    note = "MPESA REF: " + code
+    balanceAfter = balance

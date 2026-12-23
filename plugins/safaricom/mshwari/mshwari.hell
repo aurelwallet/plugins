@@ -1,0 +1,47 @@
+recipe send_to_mshwari_v1
+  when contains "transferred to M-Shwari"
+  capture code = code(length 10, caps, ascii)
+  expect "Confirmed"
+  capture amount = money(marks "Ksh")
+  expect "transferred to M-Shwari account"
+  expect "on"
+  capture day = date
+  expect "at"
+  capture clock = time(12h)
+  expect "M-PESA balance is"
+  capture balance = money(marks "Ksh")
+  find "Transaction cost"
+  capture cost = money(marks "Ksh")
+  output
+    sourceId = code
+    type = "debit"
+    amount = amount
+    occurredAt = datetime(day, clock)
+    payee = "M-Shwari"
+    note = "MPESA REF: " + code
+    fee = cost if cost > 0
+    balanceAfter = balance
+
+recipe receive_from_mshwari_v1
+  when contains "transferred from M-Shwari"
+  capture code = code(length 10, caps, ascii)
+  expect "Confirmed"
+  capture amount = money(marks "Ksh")
+  expect "transferred from M-Shwari account"
+  expect "on"
+  capture day = date
+  expect "at"
+  capture clock = time(12h)
+  find "M-PESA balance is"
+  capture balance = money(marks "Ksh")
+  find "Transaction cost"
+  capture cost = money(marks "Ksh")
+  output
+    sourceId = code
+    type = "credit"
+    amount = amount
+    occurredAt = datetime(day, clock)
+    payee = "M-Shwari"
+    note = "MPESA REF: " + code
+    fee = cost if cost > 0
+    balanceAfter = balance

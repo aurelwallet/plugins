@@ -1,0 +1,25 @@
+{
+  "id": "kcb",
+  "version": "1.0.4",
+  "minAppVersion": "1.8.0",
+  "name": "KCB Bank",
+  "description": "Finds the KCB Bank transactions in your messages, so you don't have to type them in.",
+  "color": "#84cc16",
+  "capabilities": ["sms", "notifications"],
+  "sources": [
+    {
+      "kind": "name",
+      "value": "KCB"
+    }
+  ],
+  "abilities": [
+    {
+      "id": "pay-via-mpesa-paybill",
+      "name": "M-PESA Paybill payments to KCB Bank customers",
+      "label": "VIA KCB PAYBILL"
+    }
+  ],
+  "supports": ["Who you paid, for M-PESA payments through KCB Bank's Paybill"],
+  "accounts": [],
+  "releaseNotes": ["Ready for Aurel 1.8."]
+}

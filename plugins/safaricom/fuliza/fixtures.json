@@ -1,0 +1,90 @@
+[
+  {
+    "name": "fuliza access fee, v1",
+    "message": "UJ00000004 Confirmed. Fuliza M-PESA amount is Ksh 207.00. Access Fee charged Ksh 2.07. Total Fuliza M-PESA outstanding amount is Ksh238.26 due on 05/11/26. To check daily charges, Dial *334#OK Select Query Charges",
+    "now": "2026-10-06T08:19:40Z",
+    "result": "transaction",
+    "ability": "fuliza-fee",
+    "recipe": "fuliza_fee_v1",
+    "candidate": {
+      "sourceId": "UJ00000004",
+      "occurredAt": "2026-10-06T11:19:40+03:00",
+      "type": "debit",
+      "amount": 207,
+      "currency": "KES",
+      "payee": "Safaricom",
+      "note": "MPESA REF: UJ00000004",
+      "fee": null,
+      "balanceAfter": -23826,
+      "account": "mpesa"
+    }
+  },
+  {
+    "name": "fuliza access fee under a shilling, v1",
+    "message": "UJ00000021 Confirmed. Fuliza M-PESA amount is Ksh 28.90. Access Fee charged Ksh 0.29. Total Fuliza M-PESA outstanding amount is Ksh29.19 due on 05/11/26. To check daily charges, Dial *334#OK Select Query Charges",
+    "now": "2026-10-06T08:19:05Z",
+    "result": "transaction",
+    "ability": "fuliza-fee",
+    "recipe": "fuliza_fee_v1",
+    "candidate": {
+      "sourceId": "UJ00000021",
+      "occurredAt": "2026-10-06T11:19:05+03:00",
+      "type": "debit",
+      "amount": 29,
+      "currency": "KES",
+      "payee": "Safaricom",
+      "note": "MPESA REF: UJ00000021",
+      "fee": null,
+      "balanceAfter": -2919,
+      "account": "mpesa"
+    }
+  },
+  {
+    "name": "send money covered by fuliza, v1",
+    "message": "UJ00000004 Confirmed. Ksh200.00 sent to lucy  brown 0700000001 on 6/10/26 at 11:19 AM. New M-PESA balance is Ksh0.00. Transaction cost, Ksh7.00.  Amount you can transact within the day is 495,800.00. See all your balances now https://saf.cx/iqIzU",
+    "result": "transaction",
+    "ability": "send-to-person",
+    "recipe": "send_to_person_v1",
+    "candidate": {
+      "sourceId": "UJ00000004",
+      "occurredAt": "2026-10-06T11:19:00+03:00",
+      "type": "debit",
+      "amount": 20000,
+      "currency": "KES",
+      "payee": "Lucy Brown",
+      "note": "MPESA REF: UJ00000004",
+      "fee": 700,
+      "balanceAfter": 0,
+      "account": "mpesa"
+    }
+  },
+  {
+    "name": "receive money while on fuliza, v1",
+    "message": "UJ00000022 Confirmed.You have received Ksh150.00 from lucy  brown 0700***001 on 6/10/26 at 11:21 AM  New M-PESA balance is Ksh150.00. Invest & earn daily interest with ZIIDI on https://saf.cx/cF6ir",
+    "result": "transaction",
+    "ability": "receive-from-person",
+    "recipe": "receive_from_person_v1",
+    "candidate": {
+      "sourceId": "UJ00000022",
+      "occurredAt": "2026-10-06T11:21:00+03:00",
+      "type": "credit",
+      "amount": 15000,
+      "currency": "KES",
+      "payee": "Lucy Brown",
+      "note": "MPESA REF: UJ00000022",
+      "fee": null,
+      "balanceAfter": 15000,
+      "account": "mpesa"
+    }
+  },
+  {
+    "name": "fuliza partly paid back, not a transaction",
+    "message": "UJ00000023\n Confirmed. Ksh 150.00 from your M-PESA has been used to partially pay your outstanding Fuliza M-PESA. Your available Fuliza M-PESA limit is Ksh 611.74. Your M-PESA balance is 0.00.",
+    "result": "none"
+  },
+  {
+    "name": "fuliza fully paid back, not a transaction",
+    "message": "UJ00000024\n Confirmed. Ksh 88.26 from your M-PESA has been used to fully pay your outstanding Fuliza M-PESA. Available Fuliza M-PESA limit is Ksh 700.00. Your M-PESA balance is 461.74.",
+    "result": "none"
+  }
+]

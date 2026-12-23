@@ -1,0 +1,40 @@
+[
+  {
+    "name": "withdraw cash at an agent, v1",
+    "message": "UJ00000005 Confirmed.on 4/10/26 at 4:39 PMWithdraw Ksh400.00 from 300001 - EXAMPLE AGENCY LTD  MAIN SHOP EXAMPLE-TOWN ROAD New M-PESA balance is Ksh291.10. Transaction cost, Ksh29.00. Amount you can transact within the day is 499,490.00. Get a Lipa Na M-PESA Till online: https://m-pesaforbusiness.co.ke/",
+    "result": "transaction",
+    "ability": "withdraw-from-agent",
+    "recipe": "withdraw_from_agent_v1",
+    "candidate": {
+      "sourceId": "UJ00000005",
+      "occurredAt": "2026-10-04T16:39:00+03:00",
+      "type": "debit",
+      "amount": 40000,
+      "currency": "KES",
+      "payee": "Example Agency Ltd Main Shop Example-Town Road",
+      "note": "MPESA REF: UJ00000005",
+      "fee": 2900,
+      "balanceAfter": 29110,
+      "account": "mpesa"
+    }
+  },
+  {
+    "name": "deposit cash at an agent, v1",
+    "message": "UJ00000015 Confirmed. On 4/10/26 at 4:44 PM Give Ksh200.00 cash to EXAMPLE CO  JaneAnn Town New M-PESA balance is Ksh491.10. You can now access M-PESA via *334#",
+    "result": "transaction",
+    "ability": "deposit-at-agent",
+    "recipe": "deposit_at_agent_v1",
+    "candidate": {
+      "sourceId": "UJ00000015",
+      "occurredAt": "2026-10-04T16:44:00+03:00",
+      "type": "credit",
+      "amount": 20000,
+      "currency": "KES",
+      "payee": "Example Co JaneAnn Town",
+      "note": "MPESA REF: UJ00000015",
+      "fee": null,
+      "balanceAfter": 49110,
+      "account": "mpesa"
+    }
+  }
+]

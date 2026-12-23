@@ -1,0 +1,33 @@
+{
+  "id": "coop",
+  "version": "1.0.4",
+  "minAppVersion": "1.8.0",
+  "name": "Co-operative Bank",
+  "description": "Finds the Co-operative Bank transactions in your messages, so you don't have to type them in.",
+  "color": "#14b8a6",
+  "capabilities": ["sms", "notifications"],
+  "sources": [
+    {
+      "kind": "name",
+      "value": "CoopBank"
+    }
+  ],
+  "abilities": [
+    {
+      "id": "pay-via-mpesa-paybill",
+      "name": "M-PESA Paybill payments to Co-operative Bank customers",
+      "label": "VIA CO-OP PAYBILL"
+    },
+    {
+      "id": "pay-to-coop-account",
+      "name": "M-PESA payments to Co-operative Bank accounts",
+      "label": "TO CO-OP ACCOUNT"
+    }
+  ],
+  "supports": [
+    "Who you paid, for M-PESA payments through Co-operative Bank's Paybill",
+    "Who you paid, for M-PESA payments to a Co-operative Bank account"
+  ],
+  "accounts": [],
+  "releaseNotes": ["Ready for Aurel 1.8."]
+}

@@ -1,0 +1,116 @@
+[
+  {
+    "name": "send money to a person, v1",
+    "message": "UJ00000031 Confirmed. Ksh120.00 sent to lucy  brown 0700000001 on 3/10/26 at 6:58 PM. New M-PESA balance is Ksh837.10. Transaction cost, Ksh7.00.  Amount you can transact within the day is 495,745.00. See all your balances now https://saf.cx/iqIzU",
+    "result": "transaction",
+    "ability": "send-to-person",
+    "recipe": "send_to_person_v1",
+    "candidate": {
+      "sourceId": "UJ00000031",
+      "occurredAt": "2026-10-03T18:58:00+03:00",
+      "type": "debit",
+      "amount": 12000,
+      "currency": "KES",
+      "payee": "Lucy Brown",
+      "note": "MPESA REF: UJ00000031",
+      "fee": 700,
+      "balanceAfter": 83710,
+      "account": "mpesa"
+    }
+  },
+  {
+    "name": "send money to a pochi, v1",
+    "message": "UJ00000001 Confirmed. Ksh70.00 sent to PAUL  SMITH on 2/10/26 at 8:14 PM. New M-PESA balance is Ksh3,836.10. Transaction cost, Ksh0.00.  Amount you can transact within the day is 493,149.00. See all your balances now https://saf.cx/iqIzU",
+    "result": "transaction",
+    "ability": "send-to-pochi",
+    "recipe": "send_to_pochi_v1",
+    "candidate": {
+      "sourceId": "UJ00000001",
+      "occurredAt": "2026-10-02T20:14:00+03:00",
+      "type": "debit",
+      "amount": 7000,
+      "currency": "KES",
+      "payee": "Paul Smith",
+      "note": "MPESA REF: UJ00000001",
+      "fee": null,
+      "balanceAfter": 383610,
+      "account": "mpesa"
+    }
+  },
+  {
+    "name": "send money to a pochi, v1, a name with the word on",
+    "message": "UJ00000001 Confirmed. Ksh70.00 sent to ANN ON ROE on 2/10/26 at 8:14 PM. New M-PESA balance is Ksh3,836.10. Transaction cost, Ksh0.00.  Amount you can transact within the day is 493,149.00. See all your balances now https://saf.cx/iqIzU",
+    "result": "transaction",
+    "ability": "send-to-pochi",
+    "recipe": "send_to_pochi_v1",
+    "candidate": {
+      "sourceId": "UJ00000001",
+      "occurredAt": "2026-10-02T20:14:00+03:00",
+      "type": "debit",
+      "amount": 7000,
+      "currency": "KES",
+      "payee": "Ann On Roe",
+      "note": "MPESA REF: UJ00000001",
+      "fee": null,
+      "balanceAfter": 383610,
+      "account": "mpesa"
+    }
+  },
+  {
+    "name": "send money from your pochi to a pochi, v1",
+    "message": "UK00000032 Confirmed. Ksh50.00 sent to MARY  SMITH on 19/11/26 at 7:45 PM. New Pochi balance is Ksh141.00. Transaction cost, Ksh0.00. Amount you can transact within the day is 499,368.00.",
+    "result": "transaction",
+    "ability": "send-from-pochi-to-pochi",
+    "recipe": "send_from_pochi_to_pochi_v1",
+    "candidate": {
+      "sourceId": "UK00000032",
+      "occurredAt": "2026-11-19T19:45:00+03:00",
+      "type": "debit",
+      "amount": 5000,
+      "currency": "KES",
+      "payee": "Mary Smith",
+      "note": "MPESA REF: UK00000032",
+      "fee": null,
+      "balanceAfter": 14100,
+      "account": "pochi"
+    }
+  },
+  {
+    "name": "send money from your pochi to a pochi, v1, with a transaction cost",
+    "message": "UK00000033 Confirmed. Ksh150.00 sent to PETER  DOE on 19/11/26 at 7:25 PM. New Pochi balance is Ksh341.00. Transaction cost, Ksh7.00. Amount you can transact within the day is 499,568.00.",
+    "result": "transaction",
+    "ability": "send-from-pochi-to-pochi",
+    "recipe": "send_from_pochi_to_pochi_v1",
+    "candidate": {
+      "sourceId": "UK00000033",
+      "occurredAt": "2026-11-19T19:25:00+03:00",
+      "type": "debit",
+      "amount": 15000,
+      "currency": "KES",
+      "payee": "Peter Doe",
+      "note": "MPESA REF: UK00000033",
+      "fee": 700,
+      "balanceAfter": 34100,
+      "account": "pochi"
+    }
+  },
+  {
+    "name": "send money from your pochi to an M-PESA number, v1",
+    "message": "UK00000034 Confirmed. Ksh70.00 sent to rose  white 0700000001 on 19/11/26 at 7:32 PM. New Pochi balance is Ksh271.00. Transaction cost, Ksh0.00. Amount you can transact within the day is 499,498.00.",
+    "result": "transaction",
+    "ability": "send-from-pochi-to-person",
+    "recipe": "send_from_pochi_to_person_v1",
+    "candidate": {
+      "sourceId": "UK00000034",
+      "occurredAt": "2026-11-19T19:32:00+03:00",
+      "type": "debit",
+      "amount": 7000,
+      "currency": "KES",
+      "payee": "Rose White",
+      "note": "MPESA REF: UK00000034",
+      "fee": null,
+      "balanceAfter": 27100,
+      "account": "pochi"
+    }
+  }
+]

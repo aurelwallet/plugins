@@ -1,0 +1,40 @@
+[
+  {
+    "name": "send money to a paybill, v1",
+    "message": "UJ00000029 Confirmed. Ksh120.00 sent to Equity Paybill Account for account 0700000004 on 2/10/26 at 12:21 PM New M-PESA balance is Ksh4,636.10. Transaction cost, Ksh5.00.Amount you can transact within the day is 499,880.00. See all your balances now https://saf.cx/kWQpy",
+    "result": "transaction",
+    "ability": "send-to-paybill",
+    "recipe": "send_to_paybill_v1",
+    "candidate": {
+      "sourceId": "UJ00000029",
+      "occurredAt": "2026-10-02T12:21:00+03:00",
+      "type": "debit",
+      "amount": 12000,
+      "currency": "KES",
+      "payee": "Equity Paybill Account",
+      "note": "MPESA REF: UJ00000029",
+      "fee": 500,
+      "balanceAfter": 463610,
+      "account": "mpesa"
+    }
+  },
+  {
+    "name": "pay a paybill from your pochi, v1",
+    "message": "UK00000002 Confirmed. Ksh780.00 sent to National Bank of Kenya -NBK  for account 10000001 on 20/11/26 at 6:06 PM New Pochi balance is Ksh191.00. Transaction cost, Ksh10.00. Amount you can transact within the day is 495,782.00.",
+    "result": "transaction",
+    "ability": "send-from-pochi-to-paybill",
+    "recipe": "send_from_pochi_to_paybill_v1",
+    "candidate": {
+      "sourceId": "UK00000002",
+      "occurredAt": "2026-11-20T18:06:00+03:00",
+      "type": "debit",
+      "amount": 78000,
+      "currency": "KES",
+      "payee": "National Bank Of Kenya -Nbk",
+      "note": "MPESA REF: UK00000002",
+      "fee": 1000,
+      "balanceAfter": 19100,
+      "account": "pochi"
+    }
+  }
+]

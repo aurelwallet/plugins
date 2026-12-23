@@ -1,0 +1,74 @@
+# Publishes plugins to users: a push to main that changes a plugin
+# publishes every plugin, and a version that's out already, unchanged, is
+# left as it is. The server signs each version, and this checks the
+# signature against the key the app trusts. Needs, in the
+# plugins-production environment, the PLUGIN_PUBLISH_KEY secret and the
+# AUREL_API variable.
+#
+# A plugin that needs a newer server waits until that server is live: the
+# server refuses it, and the run tries again for a few minutes. Past that,
+# re-run the failed run once the server is out.
+name: Publish plugins
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - plugins/**
+      - package.json
+      - pnpm-lock.yaml
+
+concurrency:
+  group: publish-plugins
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    name: Publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: plugins-production
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm test
+      - name: Publish
+        env:
+          AUREL_API: ${{ vars.AUREL_API }}
+          AUREL_PUBLISH_KEY: ${{ secrets.PLUGIN_PUBLISH_KEY }}
+        run: |
+          pending=$(ls plugins)
+          failed=""
+          for round in 1 2 3 4 5; do
+            retry=""
+            for id in $pending; do
+              set +e
+              node scripts/publish.ts "$id" --live
+              code=$?
+              set -e
+              case $code in
+                0) ;;
+                2) retry="$retry $id" ;;
+                3) failed="$failed $id(changed-without-a-higher-version)" ;;
+                *) failed="$failed $id" ;;
+              esac
+            done
+            pending=$(echo $retry)
+            [ -z "$pending" ] && break
+            echo "Trying again in a minute: $pending"
+            sleep 60
+          done
+          [ -n "$pending" ] && failed="$failed $pending"
+          if [ -n "$failed" ]; then
+            echo "::error::Not published:$failed"
+            exit 1
+          fi

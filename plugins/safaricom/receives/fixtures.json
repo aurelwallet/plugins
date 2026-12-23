@@ -1,0 +1,59 @@
+[
+  {
+    "name": "receive money from a person, v1",
+    "message": "UJ00000003 Confirmed.You have received Ksh1,200.00 from James  Lee 0700***003 on 3/10/26 at 10:39 AM  New M-PESA balance is Ksh5,036.10. Invest & earn daily interest with ZIIDI on https://saf.cx/cF6ir",
+    "result": "transaction",
+    "ability": "receive-from-person",
+    "recipe": "receive_from_person_v1",
+    "candidate": {
+      "sourceId": "UJ00000003",
+      "occurredAt": "2026-10-03T10:39:00+03:00",
+      "type": "credit",
+      "amount": 120000,
+      "currency": "KES",
+      "payee": "James Lee",
+      "note": "MPESA REF: UJ00000003",
+      "fee": null,
+      "balanceAfter": 503610,
+      "account": "mpesa"
+    }
+  },
+  {
+    "name": "receive money to pochi, v1",
+    "message": "UI00000030 Confirmed.You have received Ksh300.00 from Mark  Roe on 22/9/26 at 11:35 AM  New Pochi balance is Ksh2,400.00. To access your funds, Dial *334#,select Pochi la Biashara & Withdraw funds.",
+    "result": "transaction",
+    "ability": "receive-to-pochi",
+    "recipe": "receive_to_pochi_v1",
+    "candidate": {
+      "sourceId": "UI00000030",
+      "occurredAt": "2026-09-22T11:35:00+03:00",
+      "type": "credit",
+      "amount": 30000,
+      "currency": "KES",
+      "payee": "Mark Roe",
+      "note": "MPESA REF: UI00000030",
+      "fee": null,
+      "balanceAfter": 240000,
+      "account": "pochi"
+    }
+  },
+  {
+    "name": "receive money to pochi, v1, a name with the word on",
+    "message": "UI00000030 Confirmed.You have received Ksh300.00 from ANN ON ROE on 22/9/26 at 11:35 AM  New Pochi balance is Ksh2,400.00. To access your funds, Dial *334#,select Pochi la Biashara & Withdraw funds.",
+    "result": "transaction",
+    "ability": "receive-to-pochi",
+    "recipe": "receive_to_pochi_v1",
+    "candidate": {
+      "sourceId": "UI00000030",
+      "occurredAt": "2026-09-22T11:35:00+03:00",
+      "type": "credit",
+      "amount": 30000,
+      "currency": "KES",
+      "payee": "Ann On Roe",
+      "note": "MPESA REF: UI00000030",
+      "fee": null,
+      "balanceAfter": 240000,
+      "account": "pochi"
+    }
+  }
+]

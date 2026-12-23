@@ -1,0 +1,22 @@
+recipe pay_via_mpesa_paybill_v1
+  when contains "your transaction of" and contains "M-Pesa Ref"
+  find "your transaction of"
+  capture amount = money
+  expect "to"
+  capture business = text until /\d{4,} was successful\b/
+  skip word
+  expect "was successful on"
+  capture day = date
+  capture clock = time(12h)
+  find "M-Pesa Ref"
+  capture ref = code(length 10, caps, ascii)
+  output
+    type = "debit"
+    amount = amount
+    occurredAt = datetime(day, clock)
+    payee = name(business)
+    note = "Via NCBA Bank Paybill. MPESA REF: " + ref
+  stacks on safaricom send-to-paybill
+    base.sourceId = ref
+    base.amount = amount
+    base.payee contains "NCBA"

@@ -1,0 +1,40 @@
+[
+  {
+    "name": "move money to Ziidi, v1",
+    "message": "UI00000038 Confirmed. Ksh1,000.00 sent to ZIIDI on 29/9/26 at 5:01 PM New M-PESA balance is Ksh10,300.85. Transaction cost, Ksh0.00.Amount you can transact within the day is 497,560.00. See all your balances now https://saf.cx/kWQpy.",
+    "result": "transaction",
+    "ability": "send-to-ziidi",
+    "recipe": "send_to_ziidi_v1",
+    "candidate": {
+      "sourceId": "UI00000038",
+      "occurredAt": "2026-09-29T17:01:00+03:00",
+      "type": "debit",
+      "amount": 100000,
+      "currency": "KES",
+      "payee": "Ziidi",
+      "note": "MPESA REF: UI00000038",
+      "fee": null,
+      "balanceAfter": 1030085,
+      "account": "mpesa"
+    }
+  },
+  {
+    "name": "move money from Ziidi, v1",
+    "message": "UJ00000039 Confirmed.You have received Ksh300.00 from ZIIDI on 14/10/26 5:04 PM. New M-PESA balance is Ksh8,860.89.  See all your balances now https://saf.cx/kWQpy.",
+    "result": "transaction",
+    "ability": "receive-from-ziidi",
+    "recipe": "receive_from_ziidi_v1",
+    "candidate": {
+      "sourceId": "UJ00000039",
+      "occurredAt": "2026-10-14T17:04:00+03:00",
+      "type": "credit",
+      "amount": 30000,
+      "currency": "KES",
+      "payee": "Ziidi",
+      "note": "MPESA REF: UJ00000039",
+      "fee": null,
+      "balanceAfter": 886089,
+      "account": "mpesa"
+    }
+  }
+]

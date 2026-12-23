@@ -1,0 +1,78 @@
+recipe buy_data_v1
+  when contains "sent to SAFARICOM DATA BUNDLES"
+  capture code = code(length 10, caps, ascii)
+  expect "Confirmed"
+  capture amount = money(marks "Ksh")
+  expect "sent to SAFARICOM DATA BUNDLES for account"
+  find /\bon (?=\d{1,2}\/\d{1,2}\/\d{2})/
+  capture day = date
+  expect "at"
+  capture clock = time(12h)
+  expect "New M-PESA balance is"
+  capture balance = money(marks "Ksh")
+  expect "Transaction cost"
+  capture cost = money(marks "Ksh")
+  output
+    sourceId = code
+    type = "debit"
+    amount = amount
+    occurredAt = datetime(day, clock)
+    payee = "Safaricom Data Bundles"
+    note = "MPESA REF: " + code
+    fee = cost if cost > 0
+    balanceAfter = balance
+
+recipe buy_data_v2
+  when matches /sent to SAFARICOM POSTPAID BUNDLES for account [^.]*\bData\b/i
+  capture code = code(length 10, caps, ascii)
+  expect "Confirmed"
+  capture amount = money(marks "Ksh")
+  expect "sent to SAFARICOM POSTPAID BUNDLES for account"
+  find /\bon (?=\d{1,2}\/\d{1,2}\/\d{2})/
+  capture day = date
+  expect "at"
+  capture clock = time(12h)
+  expect "New M-PESA balance is"
+  capture balance = money(marks "Ksh")
+  expect "Transaction cost"
+  capture cost = money(marks "Ksh")
+  output
+    sourceId = code
+    type = "debit"
+    amount = amount
+    occurredAt = datetime(day, clock)
+    payee = "Safaricom Postpaid Bundles"
+    note = "MPESA REF: " + code
+    fee = cost if cost > 0
+    balanceAfter = balance
+
+recipe buy_airtime_v1
+  when contains "of airtime"
+  capture code = code(length 10, caps, ascii)
+  expect "Confirmed"
+  expect "You bought"
+  capture amount = money(marks "Ksh")
+  expect "of airtime"
+  # For another number; for your own there's none.
+  optional
+    expect "for"
+    # 254700000001 or 0700000001; not kept.
+    skip /\+?\d{9,15}/
+  expect "on"
+  capture day = date
+  expect "at"
+  capture clock = time(12h)
+  # "New M-PESA balance is", or "New balance is" for another number.
+  find "balance is"
+  capture balance = money(marks "Ksh")
+  find "Transaction cost"
+  capture cost = money(marks "Ksh")
+  output
+    sourceId = code
+    type = "debit"
+    amount = amount
+    occurredAt = datetime(day, clock)
+    payee = "Safaricom Airtime"
+    note = "MPESA REF: " + code
+    fee = cost if cost > 0
+    balanceAfter = balance

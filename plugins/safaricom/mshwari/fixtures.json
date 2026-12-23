@@ -1,0 +1,40 @@
+[
+  {
+    "name": "move money to M-Shwari, v1",
+    "message": "UJ00000027 Confirmed.Ksh3,500.00 transferred to M-Shwari account on 6/10/26 at 11:18 AM. M-PESA balance is Ksh478.10 .New M-Shwari saving account balance is Ksh3,503.78. Transaction cost Ksh.0.00",
+    "result": "transaction",
+    "ability": "send-to-mshwari",
+    "recipe": "send_to_mshwari_v1",
+    "candidate": {
+      "sourceId": "UJ00000027",
+      "occurredAt": "2026-10-06T11:18:00+03:00",
+      "type": "debit",
+      "amount": 350000,
+      "currency": "KES",
+      "payee": "M-Shwari",
+      "note": "MPESA REF: UJ00000027",
+      "fee": null,
+      "balanceAfter": 47810,
+      "account": "mpesa"
+    }
+  },
+  {
+    "name": "move money from M-Shwari, v1",
+    "message": "UJ00000028 Confirmed.Ksh2,500.00 transferred from M-Shwari account on 6/10/26 at 7:08 PM. M-Shwari balance is Ksh1,003.78 .M-PESA balance is Ksh2,911.74 .Transaction cost Ksh.0.00",
+    "result": "transaction",
+    "ability": "receive-from-mshwari",
+    "recipe": "receive_from_mshwari_v1",
+    "candidate": {
+      "sourceId": "UJ00000028",
+      "occurredAt": "2026-10-06T19:08:00+03:00",
+      "type": "credit",
+      "amount": 250000,
+      "currency": "KES",
+      "payee": "M-Shwari",
+      "note": "MPESA REF: UJ00000028",
+      "fee": null,
+      "balanceAfter": 291174,
+      "account": "mpesa"
+    }
+  }
+]

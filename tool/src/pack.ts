@@ -1,5 +1,6 @@
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
+import type { PluginManifest } from "@aurelwallet/plugin-kit";
 
 import { testFolder } from "./check.ts";
 import { rawManifest, type PluginFolder } from "./folder.ts";
@@ -13,10 +14,12 @@ export type PluginFile = {
   source: string;
 };
 
-// Tests the plugin, then writes `<id>-<version>.aurelplugin` into `out`:
-// the manifest as written and the joined recipes. Fixtures stay out. Gives
-// the file's path, or null if a check or fixture failed.
-export function packFolder(plugin: PluginFolder, out: string): string | null {
+// Tests the plugin, then gives its file's text: the manifest as written
+// and the joined recipes. Fixtures stay out. Null if a check or fixture
+// failed.
+export function packText(
+  plugin: PluginFolder,
+): { text: string; manifest: PluginManifest } | null {
   const tested = testFolder(plugin);
   const manifest = tested && rawManifest(plugin.dir);
   if (!tested || !manifest) return null;
@@ -25,10 +28,18 @@ export function packFolder(plugin: PluginFolder, out: string): string | null {
     manifest,
     source: tested.source,
   };
+  return { text: `${JSON.stringify(file)}\n`, manifest: tested.manifest };
+}
+
+// Writes the file as `<id>-<version>.aurelplugin` into `out`. Gives its
+// path, or null if a check or fixture failed.
+export function packFolder(plugin: PluginFolder, out: string): string | null {
+  const packed = packText(plugin);
+  if (!packed) return null;
   const path = join(
     out,
-    `${tested.manifest.id}-${tested.manifest.version}.aurelplugin`,
+    `${packed.manifest.id}-${packed.manifest.version}.aurelplugin`,
   );
-  writeFileSync(path, `${JSON.stringify(file)}\n`);
+  writeFileSync(path, packed.text);
   return path;
 }

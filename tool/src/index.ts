@@ -14,4 +14,9 @@ export {
   readManifest,
   type PluginFolder,
 } from "./folder.ts";
-export { packFolder, PLUGIN_FILE_FORMAT, type PluginFile } from "./pack.ts";
+export {
+  packFolder,
+  packText,
+  PLUGIN_FILE_FORMAT,
+  type PluginFile,
+} from "./pack.ts";

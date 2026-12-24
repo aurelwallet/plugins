@@ -1,7 +1,7 @@
 # Publishes plugins to users: a push to main that changes a plugin
 # publishes every plugin, and a version that's out already, unchanged, is
-# left as it is. The server signs each version, and this checks the
-# signature against the key the app trusts. Needs, in the
+# left as it is. Each is sent as its packed plugin file, and this checks
+# the server keeps that same file. Needs, in the
 # plugins-production environment, the PLUGIN_PUBLISH_KEY secret and the
 # AUREL_API variable.
 #

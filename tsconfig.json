@@ -10,5 +10,5 @@
     "erasableSyntaxOnly": true,
     "types": ["node"]
   },
-  "include": ["scripts", "fuzz"]
+  "include": ["scripts", "fuzz", "tool/src"]
 }

@@ -18,7 +18,24 @@ pnpm install
 pnpm test        # every plugin's manifest, recipes and fixtures
 pnpm fuzz        # every plugin on messages made from its fixtures
 pnpm build       # each plugin compiled to dist/<id>.json
+pnpm plugin:pack # each plugin packed to dist/<id>-<version>.aurelplugin
 ```
+
+A plugin file opens in Aurel in Developer mode, to try a plugin on your own
+phone before it's published. `pnpm plugin:pack <id>` packs just one.
+
+## The developer tool
+
+`tool/` is `@aurelwallet/plugin`, the same checks for any plugin folder,
+in this repository or not:
+
+```sh
+aurel-plugin check [folder]  # the manifest, the recipes, the stacks
+aurel-plugin test [folder]   # the checks, then every fixture
+aurel-plugin pack [folder]   # the checks and fixtures, then the plugin file
+```
+
+It's not on npm yet.
 
 `pnpm plugin:publish <id>` publishes a plugin to a local Aurel server: copy
 `.env.example` to `.env.local` first. A plugin reaches users when a

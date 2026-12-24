@@ -27,5 +27,7 @@ jobs:
       # Every plugin's manifest, recipes and fixtures.
       - run: pnpm test
       - run: pnpm build
+      # Each plugin packed into a file, as a developer would.
+      - run: pnpm plugin:pack
       # A short run of every plugin on messages made from its fixtures.
       - run: pnpm fuzz

@@ -11,12 +11,14 @@
     "test": "node scripts/test.ts",
     "typecheck": "tsc",
     "fuzz": "vitest run --config fuzz/vitest.config.mts",
+    "plugin:pack": "node scripts/pack.ts",
     "plugin:publish": "node scripts/publish.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
   "dependencies": {
     "@aurelwallet/helltext": "^1.0.1",
+    "@aurelwallet/plugin": "workspace:*",
     "@aurelwallet/plugin-kit": "^1.0.1",
     "zod": "^4.6.7"
   },

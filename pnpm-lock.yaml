@@ -173,8 +173,8 @@ importers:
         specifier: workspace:*
         version: link:tool
       '@aurelwallet/plugin-kit':
-        specifier: ^1.0.1
-        version: 1.0.1(zod@4.6.7)
+        specifier: ^2.0.0
+        version: 2.0.0(zod@4.6.7)
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -204,16 +204,16 @@ importers:
         specifier: ^1.0.1
         version: 1.0.1
       '@aurelwallet/plugin-kit':
-        specifier: ^1.0.1
-        version: 1.0.1(zod@4.6.7)
+        specifier: ^2.0.0
+        version: 2.0.0(zod@4.6.7)
 
 packages:
 
   '@aurelwallet/helltext@1.0.1':
     resolution: {integrity: sha512-poI840vfDQEJderFw943exY8AdNgyOmgMKNDc9X0pIsEMu8wx2RIvCAMFPWO/XYBeN7b54u0r3h64wzws+fGXg==}
 
-  '@aurelwallet/plugin-kit@1.0.1':
-    resolution: {integrity: sha512-NwyyebZN+m4D3Mjv2ru77RgmREk3tyio72cMGzZtxPkFNujuQ4NhFB0gtCumH3rex4i5g+5XhKnl7ZUod3doQw==}
+  '@aurelwallet/plugin-kit@2.0.0':
+    resolution: {integrity: sha512-2FjZhronsIWJPvHeOnjTXCXBL8RgJ9xCQMEr6T6Qo3uaqOsfYjUeMPDekH/beiZGONxFzToqZFA1GAfm95QwYg==}
     peerDependencies:
       zod: ^4.0.0
 
@@ -722,7 +722,7 @@ snapshots:
 
   '@aurelwallet/helltext@1.0.1': {}
 
-  '@aurelwallet/plugin-kit@1.0.1(zod@4.6.7)':
+  '@aurelwallet/plugin-kit@2.0.0(zod@4.6.7)':
     dependencies:
       '@aurelwallet/helltext': 1.0.1
       zod: 4.6.7

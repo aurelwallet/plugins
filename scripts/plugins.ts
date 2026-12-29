@@ -1,4 +1,4 @@
-import { existsSync, readdirSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { CompiledFile } from "@aurelwallet/helltext";
 import {
@@ -18,12 +18,34 @@ export function folder(id: string): string {
   return join(ROOT, "plugins", id);
 }
 
-export function pluginIds(): string[] {
+function folders(): string[] {
   return readdirSync(join(ROOT, "plugins"), { withFileTypes: true })
     .filter((entry) => entry.isDirectory())
     .map((entry) => entry.name)
-    .filter((id) => existsSync(join(folder(id), `${id}.hell`)))
     .sort();
+}
+
+// The plugins with recipes, which phones run.
+export function pluginIds(): string[] {
+  return folders().filter((id) => existsSync(join(folder(id), `${id}.hell`)));
+}
+
+// The plugins Aurel's server reads for (kind: "server"), with no recipes.
+export function serverPluginIds(): string[] {
+  return folders().filter((id) => {
+    const path = join(folder(id), "plugin.json");
+    if (!existsSync(path)) return false;
+    try {
+      return JSON.parse(readFileSync(path, "utf8")).kind === "server";
+    } catch {
+      return false;
+    }
+  });
+}
+
+// Every plugin, to check, pack and publish.
+export function allPluginIds(): string[] {
+  return [...pluginIds(), ...serverPluginIds()].sort();
 }
 
 // The plugin in plugins/<id>, or null, after printing why, if its folder

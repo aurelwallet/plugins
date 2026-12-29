@@ -4,7 +4,9 @@ The plugins [Aurel](https://aurelwallet.com) reads bank and mobile money
 messages with. Each plugin is a folder in `plugins/`, with its manifest
 (`plugin.json`), its recipes in [HellText](https://github.com/aurelwallet/helltext)
 (`<id>.hell`, and folders of more recipes), and real messages with what
-each must produce (`fixtures.json`).
+each must produce (`fixtures.json`). A server plugin (`"kind": "server"`),
+like Email, is only its `plugin.json`: Aurel's server reads for it, so it
+has no recipes or fixtures.
 
 Learn HellText at [aurelwallet.com/docs](https://aurelwallet.com/docs), and
 try recipes in the [plugin playground](https://aurelwallet.com/playground).

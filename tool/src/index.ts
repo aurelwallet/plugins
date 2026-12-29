@@ -7,6 +7,7 @@ export {
 } from "./check.ts";
 export {
   compileFolder,
+  NO_RECIPES,
   openFolder,
   OLDEST_APP,
   pluginFixtures,

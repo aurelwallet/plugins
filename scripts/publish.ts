@@ -4,7 +4,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { packText } from "@aurelwallet/plugin";
 
-import { folder, plugin, pluginIds, ROOT } from "./plugins.ts";
+import { allPluginIds, folder, plugin, ROOT } from "./plugins.ts";
 
 // pnpm plugin:publish <id>: checks the plugin and runs its fixtures, then
 // sends its packed file as a new version to a local server, the one in
@@ -17,8 +17,8 @@ import { folder, plugin, pluginIds, ROOT } from "./plugins.ts";
 const args = process.argv.slice(2);
 const live = args.includes("--live");
 const [id] = args.filter((arg) => arg !== "--live");
-if (!id || !pluginIds().includes(id)) {
-  console.error(`Usage: pnpm plugin:publish <${pluginIds().join("|")}>`);
+if (!id || !allPluginIds().includes(id)) {
+  console.error(`Usage: pnpm plugin:publish <${allPluginIds().join("|")}>`);
   process.exit(1);
 }
 const envFile = join(ROOT, ".env.local");

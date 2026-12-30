@@ -1,9 +1,9 @@
 {
   "id": "email",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "minAppVersion": "1.9.0",
   "kind": "server",
-  "name": "Email",
+  "name": "Email Inboxes",
   "description": "Finds the transactions in emails you forward to Aurel, like receipts, bills and payment alerts.",
   "color": "#3b82f6",
   "capabilities": ["email"],
@@ -21,7 +21,5 @@
     "Statements that list several transactions"
   ],
   "accounts": [],
-  "releaseNotes": [
-    "Forward emails to Aurel and find their transactions in your Inbox."
-  ]
+  "releaseNotes": ["Now called Email Inboxes."]
 }

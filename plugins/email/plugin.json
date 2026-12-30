@@ -21,7 +21,5 @@
     "Statements that list several transactions"
   ],
   "accounts": [],
-  "releaseNotes": [
-    "Now called Email Inboxes."
-  ]
+  "releaseNotes": ["Now called Email Inboxes."]
 }

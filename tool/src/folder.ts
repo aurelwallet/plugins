@@ -10,7 +10,8 @@ import {
 // A plugin is a folder with `plugin.json`, its manifest, `<id>.hell`, its
 // recipes, and `fixtures.json`, real messages and what each must produce.
 // Recipes can also be split into folders, each with its own `.hell` files
-// and `fixtures.json`.
+// and `fixtures.json`. A server plugin (`kind: "server"`) is only its
+// `plugin.json`: Aurel's server reads for it.
 
 // The server's MIN_APP_VERSION: no app older than this gets plugins.
 export const OLDEST_APP = "1.8.0";
@@ -20,6 +21,15 @@ export type PluginFolder = {
   id: string;
   // How errors name the folder.
   label: string;
+  server: boolean;
+};
+
+// What a server plugin's recipes compile to: none.
+export const NO_RECIPES: CompiledFile = {
+  language: 2,
+  defaults: {},
+  defines: {},
+  recipes: [],
 };
 
 export function openFolder(dir: string): PluginFolder | null {
@@ -34,11 +44,19 @@ export function openFolder(dir: string): PluginFolder | null {
     console.error(`${label}/plugin.json id: missing`);
     return null;
   }
-  if (!existsSync(join(dir, `${raw.id}.hell`))) {
+  const server = raw.kind === "server";
+  const hasRecipes = existsSync(join(dir, `${raw.id}.hell`));
+  if (server && hasRecipes) {
+    console.error(
+      `${label}: a server plugin has no recipes, so no ${raw.id}.hell`,
+    );
+    return null;
+  }
+  if (!server && !hasRecipes) {
     console.error(`${label}: no ${raw.id}.hell, the plugin's first recipes`);
     return null;
   }
-  return { dir, id: raw.id, label };
+  return { dir, id: raw.id, label, server };
 }
 
 export function rawManifest(dir: string): Record<string, unknown> | null {
@@ -108,11 +126,12 @@ function joined(list: Part[]): {
 }
 
 export function pluginSource(plugin: PluginFolder): string {
-  return joined(parts(plugin)).source;
+  return plugin.server ? "" : joined(parts(plugin)).source;
 }
 
 // Compiles the recipes, or prints why they don't and gives null.
 export function compileFolder(plugin: PluginFolder): CompiledFile | null {
+  if (plugin.server) return NO_RECIPES;
   const { source, where } = joined(parts(plugin));
   const result = compile(source);
   if (result.ok) return result.file;

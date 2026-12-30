@@ -11,6 +11,7 @@ import {
 import {
   abilitiesBeside,
   compileFolder,
+  NO_RECIPES,
   pluginFixtures,
   pluginSource,
   readManifest,
@@ -74,6 +75,10 @@ export type Checked = {
 // each problem and gives null if there's any.
 export function checkFolder(plugin: PluginFolder): Checked | null {
   const manifest = readManifest(plugin);
+  if (manifest && plugin.server) {
+    if (manifest.kind !== "server") return null;
+    return { manifest, compiled: NO_RECIPES, source: "" };
+  }
   const compiled = compileFolder(plugin);
   if (!manifest || !compiled) return null;
   // Read through JSON and load, as phones will.

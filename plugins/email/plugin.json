@@ -1,0 +1,27 @@
+{
+  "id": "email",
+  "version": "1.0.0",
+  "minAppVersion": "1.9.0",
+  "kind": "server",
+  "name": "Email",
+  "description": "Finds the transactions in emails you forward to Aurel, like receipts, bills and payment alerts.",
+  "color": "#3b82f6",
+  "capabilities": ["email"],
+  "sources": [],
+  "abilities": [
+    {
+      "id": "forwarded",
+      "name": "Transactions in the emails you forward",
+      "label": "Email"
+    }
+  ],
+  "supports": [
+    "Receipts from shops and online services",
+    "Payment and transfer alerts from banks and payment apps",
+    "Statements that list several transactions"
+  ],
+  "accounts": [],
+  "releaseNotes": [
+    "Forward emails to Aurel and find their transactions in your Inbox."
+  ]
+}

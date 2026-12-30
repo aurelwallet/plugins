@@ -44,8 +44,8 @@ pnpm build       # each plugin compiled to dist/<id>.json
 pnpm plugin:pack # each plugin packed to dist/<id>-<version>.aurelplugin
 ```
 
-To try a plugin on your own phone before it's published, pack it with
-`pnpm plugin:pack <id>` and open the file in Aurel in Developer mode.
+`pnpm plugin:pack <id>` packs just one plugin. The packed file is what
+publishing sends to Aurel.
 
 ### Fixing a message a plugin misreads
 
@@ -72,12 +72,12 @@ It's not on npm yet.
 
 ## Publishing
 
-A plugin reaches users when a change to it, with its version raised, is
-merged to `main`. A plugin that changed without a higher version isn't
-published, and the run fails.
+Aurel's team publishes the plugins. A plugin reaches users when a change
+to it, with its version raised, is merged to `main`. A plugin that changed
+without a higher version isn't published, and the run fails.
 
-`pnpm plugin:publish <id>` publishes a plugin to a local Aurel server. Copy
-`.env.example` to `.env.local` first.
+`pnpm plugin:publish <id>` is for Aurel's team too. It needs an Aurel
+server and that server's publish key, in `.env.local`.
 
 ## Contributing
 

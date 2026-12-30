@@ -4,8 +4,8 @@ import { packFolder } from "@aurelwallet/plugin";
 
 import { allPluginIds, plugin, ROOT } from "./plugins.ts";
 
-// Packs the plugins named, or every one, into dist/, to open on a phone
-// in Developer mode.
+// Packs the plugins named, or every one, into dist/: the file publishing
+// sends.
 const out = join(ROOT, "dist");
 mkdirSync(out, { recursive: true });
 const ids = process.argv.length > 2 ? process.argv.slice(2) : allPluginIds();

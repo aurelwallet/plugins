@@ -7,7 +7,8 @@ import { packText } from "@aurelwallet/plugin";
 import { allPluginIds, folder, plugin, ROOT } from "./plugins.ts";
 
 // pnpm plugin:publish <id>: checks the plugin, runs its fixtures and sends
-// its packed file with AUREL_PUBLISH_KEY, to the local server in .env.local.
+// its packed file with AUREL_PUBLISH_KEY to AUREL_API, from .env.local. Only
+// Aurel's team has a server and a key to publish with.
 // --live is the Publish plugins workflow's, on a push to main: the plugin
 // must be committed as it is, so what users get is in git history.
 
@@ -77,8 +78,8 @@ try {
     console.error(`  ${body?.message ?? ""}`);
     for (const problem of body?.problems ?? []) console.error(`  - ${problem}`);
     // For the publish workflow: 3 when this version is out already, with
-    // other content; 2 when the server may just be older (core not yet
-    // deployed), worth trying again; else 1.
+    // other content; 2 when the server may just be older (its new version
+    // not out yet), worth trying again; else 1.
     const code = body?.code as string | undefined;
     process.exitCode =
       code === "PLUGIN_VERSION_NOT_HIGHER"

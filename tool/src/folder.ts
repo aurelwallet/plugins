@@ -13,7 +13,7 @@ import {
 // and `fixtures.json`. A server plugin (`kind: "server"`) is only its
 // `plugin.json`: Aurel's server reads for it.
 
-// The server's MIN_APP_VERSION: no app older than this gets plugins.
+// The oldest Aurel app that gets plugins.
 export const OLDEST_APP = "1.8.0";
 
 export type PluginFolder = {

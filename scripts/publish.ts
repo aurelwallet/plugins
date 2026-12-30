@@ -6,13 +6,10 @@ import { packText } from "@aurelwallet/plugin";
 
 import { allPluginIds, folder, plugin, ROOT } from "./plugins.ts";
 
-// pnpm plugin:publish <id>: checks the plugin and runs its fixtures, then
-// sends its packed file as a new version to a local server, the one in
-// .env.local, with AUREL_API and AUREL_TOKEN, an admin's session token
-// there (from POST /auth/login). With --live it goes to users: the Publish
-// plugins workflow does that on a push to main, with AUREL_API and
-// AUREL_PUBLISH_KEY, and the plugin must be committed as it is, so what
-// users get is in git history.
+// pnpm plugin:publish <id>: checks the plugin, runs its fixtures and sends
+// its packed file with AUREL_PUBLISH_KEY, to the local server in .env.local.
+// --live is the Publish plugins workflow's, on a push to main: the plugin
+// must be committed as it is, so what users get is in git history.
 
 const args = process.argv.slice(2);
 const live = args.includes("--live");
@@ -46,12 +43,12 @@ if (!packed) {
 const api = (
   process.env.AUREL_API ?? (live ? "" : "http://localhost:3000")
 ).replace(/\/$/, "");
-const token = live ? process.env.AUREL_PUBLISH_KEY : process.env.AUREL_TOKEN;
+const token = process.env.AUREL_PUBLISH_KEY;
 if (!token) {
   console.error(
     live
       ? `${id}: plugins reach users by a push to main`
-      : `${id}: set AUREL_TOKEN in .env.local, an admin's token`,
+      : `${id}: set AUREL_PUBLISH_KEY in .env.local`,
   );
   process.exit(1);
 }
@@ -63,17 +60,14 @@ if (!api) {
 const sha256 = createHash("sha256").update(packed.text).digest("hex");
 
 try {
-  const response = await fetch(
-    `${api}${live ? "/publish" : "/admin"}/v1/plugins/${id}/versions`,
-    {
-      method: "POST",
-      headers: {
-        "content-type": "application/json",
-        authorization: `Bearer ${token}`,
-      },
-      body: JSON.stringify({ file: packed.text }),
+  const response = await fetch(`${api}/publish/v1/plugins/${id}/versions`, {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      authorization: `Bearer ${token}`,
     },
-  );
+    body: JSON.stringify({ file: packed.text }),
+  });
   const text = await response.text();
   const body = text ? JSON.parse(text) : null;
   if (response.status !== 201) {

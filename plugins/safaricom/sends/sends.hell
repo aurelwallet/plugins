@@ -4,8 +4,8 @@ recipe send_to_person_v1
   expect "Confirmed"
   capture amount = money(marks "Ksh")
   expect "sent to"
-  capture person = text until phone(country "254" trunk "0")
-  skip phone(country "254" trunk "0")
+  capture person = text until phone(country "254" trunk "0") | /\b254\d{9}\b/
+  skip phone(country "254" trunk "0") | /\b254\d{9}\b/
   expect "on"
   capture day = date
   expect "at"
@@ -32,7 +32,7 @@ recipe send_to_pochi_v1
   expect "Confirmed"
   capture amount = money(marks "Ksh")
   expect "sent to"
-  capture person = text until phone(country "254" trunk "0") | /\bon \d{1,2}\/\d{1,2}\/\d{2}/
+  capture person = text until phone(country "254" trunk "0") | /\b254\d{9}\b/ | /\bon \d{1,2}\/\d{1,2}\/\d{2}/
   expect "on"
   capture day = date
   expect "at"
@@ -58,8 +58,8 @@ recipe send_from_pochi_to_person_v1
   expect "Confirmed"
   capture amount = money(marks "Ksh")
   expect "sent to"
-  capture person = text until phone(country "254" trunk "0")
-  skip phone(country "254" trunk "0")
+  capture person = text until phone(country "254" trunk "0") | /\b254\d{9}\b/
+  skip phone(country "254" trunk "0") | /\b254\d{9}\b/
   expect "on"
   capture day = date
   expect "at"

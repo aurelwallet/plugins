@@ -1,6 +1,6 @@
 {
   "id": "safaricom",
-  "version": "1.2.3",
+  "version": "1.2.4",
   "minAppVersion": "1.8.0",
   "name": "Safaricom",
   "description": "Finds the Safaricom transactions in your messages, so you don't have to type them in.",
@@ -283,5 +283,7 @@
       "hint": "Leave it out if you don't track Ziidi: money moved to it then counts as spending, and money moved back as income."
     }
   ],
-  "releaseNotes": ["Ready for Aurel 1.8."]
+  "releaseNotes": [
+    "Money sent to a number that starts with 254 is now read as money sent to a person, with the right name."
+  ]
 }

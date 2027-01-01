@@ -42,8 +42,13 @@ jobs:
           node-version: 26
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      # The same checks as the Checks workflow, which runs beside this one.
+      - run: pnpm format:check
       - run: pnpm typecheck
       - run: pnpm test
+      - run: pnpm build
+      - run: pnpm plugin:pack
+      - run: pnpm fuzz
       - name: Publish
         env:
           AUREL_API: ${{ vars.AUREL_API }}

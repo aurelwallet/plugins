@@ -17,9 +17,9 @@
     "format:check": "prettier --check ."
   },
   "dependencies": {
-    "@aurelwallet/helltext": "^1.0.1",
+    "@aurelwallet/helltext": "^2.0.0",
     "@aurelwallet/plugin": "workspace:*",
-    "@aurelwallet/plugin-kit": "^2.1.0",
+    "@aurelwallet/plugin-kit": "^2.2.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {

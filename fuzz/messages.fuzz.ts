@@ -29,6 +29,7 @@ type Fixture = CheckedFixture & {
     amount: number;
     currency: string;
     occurredAt: string;
+    payee: string | null;
     fee: number | null;
     balanceAfter: number | null;
   };
@@ -250,36 +251,45 @@ describe("plugins on messages made from their fixtures", () => {
   });
 });
 
-// A fixture's amount as the message writes it: Ksh1,234.50.
+// A fixture's amount as the message writes it: Ksh1,234.50, Ksh. 12000.0.
 const AMOUNT =
-  /(Ksh|KES|KSh|KSH|USD)( ?)(\d{1,3}(?:[, ]\d{3})+|\d+)\.(\d{2})\b/g;
+  /(Ksh|KES|KSh|KSH|USD)(\.? ?)(\d{1,3}(?:[, ]\d{3})+|\d+)\.(\d+)\b/g;
+
+function minorOf(whole: string, decimals: string): number {
+  return (
+    Number(whole.replaceAll(/[, ]/g, "")) * 100 +
+    Math.round(Number(`0.${decimals}`) * 100)
+  );
+}
 
 function amountIn(message: string, minor: number) {
   for (const match of message.matchAll(AMOUNT)) {
-    const value =
-      Number(match[3].replaceAll(/[, ]/g, "")) * 100 + Number(match[4]);
-    if (value === minor) return match;
+    if (minorOf(match[3], match[4]) === minor) return match;
   }
   return undefined;
 }
 
-function written(minor: number, separator: string): string {
+// With one decimal, as Co-op writes it, when that loses nothing.
+function written(minor: number, separator: string, decimals = 2): string {
   const whole = String(Math.floor(minor / 100)).replace(
     /\B(?=(\d{3})+$)/g,
     separator,
   );
-  return `${whole}.${String(minor % 100).padStart(2, "0")}`;
+  const cents = String(minor % 100).padStart(2, "0");
+  return `${whole}.${decimals === 1 && minor % 10 === 0 ? cents[0] : cents}`;
 }
 
-// The thousands separators a plugin's fixtures show, and none.
-function separators(p: Plugin): string[] {
+// The thousands separators a recipe's fixtures show, and none. A comma, the
+// usual one, when they show none.
+function separators(p: Plugin, recipe: string | undefined): string[] {
   const seen = new Set([""]);
-  for (const f of p.fixtures) {
+  for (const f of p.fixtures.filter((f) => f.recipe === recipe)) {
     for (const match of f.message.matchAll(AMOUNT)) {
       const found = /\d([, ])\d{3}/.exec(match[3]);
       if (found) seen.add(found[1]);
     }
   }
+  if (seen.size === 1) seen.add(",");
   return [...seen];
 }
 
@@ -317,12 +327,12 @@ describe("amounts", () => {
         ),
         fc.nat(),
         ({ plugin: p, fixture }, minor, pick) => {
-          const all = separators(p);
+          const all = separators(p, fixture.recipe);
           const separator = all[pick % all.length];
           const match = amountIn(fixture.message, fixture.candidate!.amount)!;
           const message =
             fixture.message.slice(0, match.index) +
-            `${match[1]}${match[2]}${written(minor, separator)}` +
+            `${match[1]}${match[2]}${written(minor, separator, match[4].length)}` +
             fixture.message.slice(match.index + match[0].length);
           const got = readChecked(p, message, arrivedAt(fixture));
           const said = `${p.name} ${fixture.name}: ${message}`;
@@ -330,6 +340,9 @@ describe("amounts", () => {
           if (got.result !== "transaction") return;
           expect(got.recipe, said).toBe(fixture.recipe);
           expect(got.candidate.amount, said).toBe(minor);
+          expect(got.candidate.currency, said).toBe(
+            fixture.candidate!.currency,
+          );
         },
       ),
       { numRuns: RUNS, seed: SEED },
@@ -347,13 +360,11 @@ function swapped(message: string, at: Said, text: string): string {
   );
 }
 
-function minorOf(whole: string, cents: string): number {
-  return Number(whole.replaceAll(/[, ]/g, "")) * 100 + Number(cents);
-}
-
 // The one amount in the message with this value, but the transaction's own
 // amount or cost, so a change there can only mean that one.
-function balanceIn(f: Fixture): (Said & { mark: string }) | undefined {
+function balanceIn(
+  f: Fixture,
+): (Said & { mark: string; decimals: number }) | undefined {
   const c = f.candidate!;
   if (c.balanceAfter === null || c.balanceAfter < 0) return undefined;
   if (c.balanceAfter === c.amount || c.balanceAfter === c.fee) return undefined;
@@ -362,7 +373,12 @@ function balanceIn(f: Fixture): (Said & { mark: string }) | undefined {
   );
   if (found.length !== 1) return undefined;
   const [m] = found;
-  return { index: m.index, text: m[0], mark: `${m[1]}${m[2]}` };
+  return {
+    index: m.index,
+    text: m[0],
+    mark: `${m[1]}${m[2]}`,
+    decimals: m[4].length,
+  };
 }
 
 // "Transaction cost, Ksh7.00", "Transaction cost Ksh.0.00".
@@ -378,9 +394,11 @@ function costIn(f: Fixture): (Said & { mark: string }) | undefined {
   return { index: m.index, text: m[0], mark: `${m[1]}${m[2]}` };
 }
 
-// "4/10/26 at 4:39 PM" (M-PESA), "2026-11-01 13:46:26" (Equity).
-const SHORT_DATE =
-  /\b(\d{1,2})\/(\d{1,2})\/(\d{2})( at)? (\d{1,2}):(\d{2}) (AM|PM)/g;
+// "4/10/26 at 4:39 PM" (M-PESA), "07/11/2026 11:43 AM" (KCB, NCBA),
+// "11/19/2026 at 17:28:54" (Co-op, month-first), "20-11-2026 at 10:17"
+// (Equity Paybill), "2026-11-01 13:46:26" (Equity card).
+const NUMERIC_DATE =
+  /\b(\d{1,2})([/-])(\d{1,2})\2(\d{4}|\d{2})( at)? (\d{1,2}):(\d{2})(?::(\d{2}))?(?: (AM|PM))?/g;
 const LONG_DATE = /\b(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2}):(\d{2})\b/g;
 
 type Clock = {
@@ -401,25 +419,36 @@ function dateIn(
   f: Fixture,
 ): (Said & { write: (t: Clock) => string; seconds: boolean }) | undefined {
   const wanted = f.candidate!.occurredAt;
-  for (const m of f.message.matchAll(SHORT_DATE)) {
-    const hour12 = Number(m[5]);
-    const hour = (hour12 % 12) + (m[7] === "PM" ? 12 : 0);
-    const t = {
-      year: 2000 + Number(m[3]),
-      month: Number(m[2]),
-      day: Number(m[1]),
+  for (const m of f.message.matchAll(NUMERIC_DATE)) {
+    const [, first, sep, second, year, at = "", h, mi, se, half] = m;
+    const hour = half ? (Number(h) % 12) + (half === "PM" ? 12 : 0) : Number(h);
+    const clock = {
+      year: year.length === 2 ? 2000 + Number(year) : Number(year),
       hour,
-      minute: Number(m[6]),
-      second: 0,
+      minute: Number(mi),
+      second: se ? Number(se) : 0,
     };
-    if (iso(t) !== wanted) continue;
-    const padded = m[1].length === 2 && m[1].startsWith("0");
+    const dayFirst = iso({ ...clock, day: +first, month: +second }) === wanted;
+    const monthFirst =
+      iso({ ...clock, day: +second, month: +first }) === wanted;
+    // Day and month the same: which comes first can't be told.
+    if (dayFirst === monthFirst) continue;
+    const padDay = first.startsWith("0") || second.startsWith("0");
+    const padHour = !half || h.startsWith("0");
+    const d = (n: number) => (padDay ? pad(n) : String(n));
     return {
       index: m.index,
       text: m[0],
-      seconds: false,
-      write: (n) =>
-        `${padded ? pad(n.day) : n.day}/${padded ? pad(n.month) : n.month}/${pad(n.year % 100)}${m[4] ?? ""} ${n.hour % 12 || 12}:${pad(n.minute)} ${n.hour < 12 ? "AM" : "PM"}`,
+      seconds: se !== undefined,
+      write: (n) => {
+        const [a, b] = dayFirst ? [n.day, n.month] : [n.month, n.day];
+        const y = year.length === 2 ? pad(n.year % 100) : String(n.year);
+        const shown = half ? n.hour % 12 || 12 : n.hour;
+        const hh = padHour ? pad(shown) : String(shown);
+        const ss = se === undefined ? "" : `:${pad(n.second)}`;
+        const ampm = half ? ` ${n.hour < 12 ? "AM" : "PM"}` : "";
+        return `${d(a)}${sep}${d(b)}${sep}${y}${at} ${hh}:${pad(n.minute)}${ss}${ampm}`;
+      },
     };
   }
   for (const m of f.message.matchAll(LONG_DATE)) {
@@ -446,6 +475,71 @@ const BALANCED = TRANSACTIONS.filter(({ fixture }) => balanceIn(fixture));
 const COSTED = TRANSACTIONS.filter(({ fixture }) => costIn(fixture));
 const DATED = TRANSACTIONS.filter(({ fixture }) => dateIn(fixture));
 
+// The payee where the message writes it, once, and whether the recipe gives
+// it as written or with each word capitalised.
+const titled = (text: string) =>
+  text
+    .split(" ")
+    .map((w) =>
+      w
+        .split("-")
+        .map(
+          (part) =>
+            part.slice(0, 1).toUpperCase() + part.slice(1).toLowerCase(),
+        )
+        .join("-"),
+    )
+    .join(" ");
+
+function payeeIn(f: Fixture): Said | undefined {
+  const payee = f.candidate!.payee;
+  if (!payee) return undefined;
+  const words = payee
+    .split(" ")
+    .map((w) => w.replaceAll(/[.*+?^${}()|[\]\\/]/g, "\\$&"));
+  const found = [
+    ...f.message.matchAll(new RegExp(`\\b${words.join("\\s+")}\\b`, "gi")),
+  ];
+  if (found.length !== 1) return undefined;
+  return { index: found[0].index, text: found[0][0] };
+}
+
+const PROBE = "JANE DOE";
+const PAID = TRANSACTIONS.flatMap(({ plugin: p, fixture }) => {
+  const at = payeeIn(fixture);
+  if (!at) return [];
+  const got = readMessage(p.file, swapped(fixture.message, at, PROBE), {
+    manifest: p.manifest,
+    now: arrivedAt(fixture),
+  });
+  if (got.result !== "transaction" || got.recipe !== fixture.recipe) return [];
+  if (got.candidate.payee === PROBE)
+    return [{ plugin: p, fixture, as: (t: string) => t }];
+  if (got.candidate.payee === titled(PROBE))
+    return [{ plugin: p, fixture, as: titled }];
+  return [];
+});
+
+const NAME_START = ["JANE", "MARY", "PETER", "LAKESIDE"];
+const NAME_WORDS = [
+  "DOE",
+  "ROE",
+  "ON",
+  "FOR",
+  "AND",
+  "CO",
+  "SMITH,",
+  "2ND",
+  "A1",
+  "7",
+];
+const payeeName = fc
+  .tuple(
+    fc.constantFrom(...NAME_START),
+    fc.array(fc.constantFrom(...NAME_WORDS), { maxLength: 3 }),
+  )
+  .map(([first, rest]) => [first, ...rest].join(" ").replace(/,$/, ""));
+
 const money = fc.oneof(
   fc.integer({ min: 0, max: 99_999 }),
   fc.integer({ min: 0, max: 1_000_000_000 }),
@@ -464,6 +558,7 @@ function readAs(
   expect(got.result, said).toBe("transaction");
   if (got.result !== "transaction") throw new Error(said);
   expect(got.recipe, said).toBe(fixture.recipe);
+  expect(got.candidate.currency, said).toBe(fixture.candidate!.currency);
   return { candidate: got.candidate, said };
 }
 
@@ -472,6 +567,7 @@ describe("what else a message says", () => {
     expect(BALANCED.length).toBeGreaterThan(10);
     expect(COSTED.length).toBeGreaterThan(10);
     expect(DATED.length).toBeGreaterThan(10);
+    expect(PAID.length).toBeGreaterThan(10);
   });
 
   it("reads any balance after, as the message says it (property)", () => {
@@ -481,12 +577,12 @@ describe("what else a message says", () => {
         money,
         fc.nat(),
         ({ plugin: p, fixture }, minor, pick) => {
-          const all = separators(p);
+          const all = separators(p, fixture.recipe);
           const at = balanceIn(fixture)!;
           const message = swapped(
             fixture.message,
             at,
-            `${at.mark}${written(minor, all[pick % all.length])}`,
+            `${at.mark}${written(minor, all[pick % all.length], at.decimals)}`,
           );
           const { candidate, said } = readAs(p, fixture, message);
           expect(candidate.balanceAfter, said).toBe(minor);
@@ -504,7 +600,7 @@ describe("what else a message says", () => {
         money,
         fc.nat(),
         ({ plugin: p, fixture }, minor, pick) => {
-          const all = separators(p);
+          const all = separators(p, fixture.recipe);
           const at = costIn(fixture)!;
           const message = swapped(
             fixture.message,
@@ -549,6 +645,22 @@ describe("what else a message says", () => {
           const came = new Date(Date.parse(iso(t)) + 60_000);
           const { candidate, said } = readAs(p, fixture, message, came);
           expect(candidate.occurredAt, said).toBe(iso(t));
+        },
+      ),
+      { numRuns: RUNS, seed: SEED },
+    );
+  });
+
+  it("reads any payee, as the message says it (property)", () => {
+    fc.assert(
+      fc.property(
+        fc.constantFrom(...PAID),
+        payeeName,
+        ({ plugin: p, fixture, as }, name) => {
+          const message = swapped(fixture.message, payeeIn(fixture)!, name);
+          const { candidate, said } = readAs(p, fixture, message);
+          expect(candidate.payee, said).toBe(as(name));
+          expect(candidate.amount, said).toBe(fixture.candidate!.amount);
         },
       ),
       { numRuns: RUNS, seed: SEED },

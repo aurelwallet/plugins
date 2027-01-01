@@ -1,6 +1,6 @@
 {
   "id": "coop",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "minAppVersion": "1.8.0",
   "name": "Co-operative Bank",
   "description": "Finds the Co-operative Bank transactions in your messages, so you don't have to type them in.",
@@ -29,5 +29,7 @@
     "Who you paid, for M-PESA payments to a Co-operative Bank account"
   ],
   "accounts": [],
-  "releaseNotes": ["Ready for Aurel 1.8."]
+  "releaseNotes": [
+    "Paybill payments to a business with the word \"for\" in its name now keep the whole name."
+  ]
 }

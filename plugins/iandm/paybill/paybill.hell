@@ -2,7 +2,10 @@ recipe pay_via_mpesa_paybill_v1
   when contains "paid to" and contains "(Acc" and contains "Ref"
   capture amount = money
   expect "paid to"
-  capture business = text until /,|\(/
+  either
+    capture /(?<business>.+?), \k<business>(?= \(Acc \d+\))/
+  or
+    capture business = text until /\(Acc \d+\)/
   find /\(Acc \d+\)/
   expect "on"
   capture day = date

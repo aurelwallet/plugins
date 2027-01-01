@@ -57,6 +57,25 @@
     }
   },
   {
+    "name": "send money to a pochi, v1, only a number written with 254",
+    "message": "UJ00000031 Confirmed. Ksh120.00 sent to 254712345678 on 3/10/26 at 6:58 PM. New M-PESA balance is Ksh837.10. Transaction cost, Ksh7.00.",
+    "result": "transaction",
+    "ability": "send-to-pochi",
+    "recipe": "send_to_pochi_v1",
+    "candidate": {
+      "sourceId": "UJ00000031",
+      "occurredAt": "2026-10-03T18:58:00+03:00",
+      "type": "debit",
+      "amount": 12000,
+      "currency": "KES",
+      "payee": "254712345678",
+      "note": "MPESA REF: UJ00000031",
+      "fee": 700,
+      "balanceAfter": 83710,
+      "account": "mpesa"
+    }
+  },
+  {
     "name": "send money to a pochi, v1, a name with the word on",
     "message": "UJ00000001 Confirmed. Ksh70.00 sent to ANN ON ROE on 2/10/26 at 8:14 PM. New M-PESA balance is Ksh3,836.10. Transaction cost, Ksh0.00.  Amount you can transact within the day is 493,149.00. See all your balances now https://saf.cx/iqIzU",
     "result": "transaction",

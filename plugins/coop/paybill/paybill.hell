@@ -3,7 +3,7 @@ recipe pay_via_mpesa_paybill_v1
   find "you have sent"
   capture amount = money(marks "Ksh")
   expect "to"
-  capture business = text until /\bfor \d+ on\b/
+  capture business = text until /\bfor \S+\s+on \d/
   expect "for"
   skip word
   expect "on"

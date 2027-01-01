@@ -2,6 +2,5 @@ packages:
   - tool
 
 minimumReleaseAgeExclude:
-  - "@aurelwallet/helltext@1.0.1"
-  - "@aurelwallet/plugin-kit@2.0.0"
-  - "@aurelwallet/plugin-kit@2.1.0"
+  - "@aurelwallet/helltext@1.0.1 || 2.0.0"
+  - "@aurelwallet/plugin-kit@2.0.0 || 2.1.0 || 2.2.0"

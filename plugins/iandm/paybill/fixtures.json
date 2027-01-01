@@ -140,7 +140,7 @@
       "type": "debit",
       "amount": 1042000,
       "currency": "KES",
-      "payee": "James Doe (brown) Ltd",
+      "payee": "James Doe (Brown) Ltd",
       "note": "Via I&M Bank Paybill. MPESA REF: UK00000012",
       "fee": null,
       "balanceAfter": null,

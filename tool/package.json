@@ -32,8 +32,8 @@
     "prepack": "pnpm build"
   },
   "dependencies": {
-    "@aurelwallet/helltext": "^1.0.1",
-    "@aurelwallet/plugin-kit": "^2.1.0"
+    "@aurelwallet/helltext": "^2.0.0",
+    "@aurelwallet/plugin-kit": "^2.2.0"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
